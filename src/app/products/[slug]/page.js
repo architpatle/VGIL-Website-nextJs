@@ -1,4 +1,4 @@
-import ProductSingle from "@/pages/ProductSingle";
+import ProductSingle from "@/views/ProductSingle";
 
 export default async function ProductSinglePage({ params }) {
   const { slug } = await params;

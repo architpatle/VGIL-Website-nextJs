@@ -14,7 +14,7 @@ import {
   Calendar
 } from 'lucide-react';
 import ContactSection from '../home/ContactSection';
-import '../../pages/BoardManagement.css';
+import '../../views/BoardManagement.css';
 
 import imgMaterialDocuments from '../../assets/Investors-Info-img/Material Documents.png';
 

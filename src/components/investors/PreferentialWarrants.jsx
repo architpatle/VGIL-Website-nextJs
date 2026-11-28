@@ -2,7 +2,7 @@ import React from 'react';
 import Link from "next/link";
 import { Calendar, Users, BarChart3, FileText, Info, ArrowRight } from 'lucide-react';
 import ContactSection from '../home/ContactSection';
-import '../../pages/BoardManagement.css';
+import '../../views/BoardManagement.css';
 
 import preferentailWarrants from '../../assets/Investors-Info-img/Preferential Allotment of Warrants.png'
 

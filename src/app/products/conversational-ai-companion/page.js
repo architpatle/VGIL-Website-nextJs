@@ -1,4 +1,4 @@
-import ConversationalAI from "@/pages/ConversationalAI";
+import ConversationalAI from "@/views/ConversationalAI";
 
 export default function ConversationalAIPage() {
     return <ConversationalAI />;

@@ -1,4 +1,4 @@
-import Policies from "@/pages/Policies";
+import Policies from "@/views/Policies";
 
 export default function PoliciesPage() {
   return <Policies />;

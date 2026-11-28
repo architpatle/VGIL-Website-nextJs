@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from "next/link";
 import { List, User, IndianRupee, BarChart3, ShieldCheck } from 'lucide-react';
-import '../../pages/BoardManagement.css';
+import '../../views/BoardManagement.css';
 import imgMaterialCreditors from '../../assets/Investors-Info-img/Material_Creditors.png';
 
 function MaterialCreditors() {

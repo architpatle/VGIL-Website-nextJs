@@ -1,6 +1,6 @@
 import jobs from "@/data/jobsData";
-import CareerDetails from "@/pages/CareerDetails";
-import JobSingle from "@/pages/JobSingle";
+import CareerDetails from "@/views/CareerDetails";
+import JobSingle from "@/views/JobSingle";
 import { notFound } from "next/navigation";
 
 export default async function CareerDynamicPage({ params }) {

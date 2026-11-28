@@ -1,4 +1,4 @@
-import AuditFlux from "@/pages/AuditFlux";
+import AuditFlux from "@/views/AuditFlux";
 
 export default function AuditFluxPage() {
     return <AuditFlux />;

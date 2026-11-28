@@ -1,4 +1,4 @@
-import CareerPath from "@/pages/CareerPath";
+import CareerPath from "@/views/CareerPath";
 
 export default function CareerPathPage() {
     return <CareerPath />;

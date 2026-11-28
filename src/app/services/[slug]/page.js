@@ -1,4 +1,4 @@
-import ServiceSingle from "@/pages/ServiceSingle";
+import ServiceSingle from "@/views/ServiceSingle";
 
 export default async function ServiceSinglePage({ params }) {
   const { slug } = await params;

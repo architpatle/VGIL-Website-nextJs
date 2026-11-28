@@ -1,4 +1,4 @@
-import IPO from "@/pages/IPO";
+import IPO from "@/views/IPO";
 
 export default function IPOPage() {
   return <IPO />;

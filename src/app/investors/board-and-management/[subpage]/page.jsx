@@ -1,4 +1,4 @@
-import BoardManagement from "@/pages/BoardManagement";
+import BoardManagement from "@/views/BoardManagement";
 
 export default async function BoardManagementSubpage({ params }) {
     const { subpage } = await params;

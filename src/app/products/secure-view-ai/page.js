@@ -1,4 +1,4 @@
-import SecureViewAI from "@/pages/SecureViewAI";
+import SecureViewAI from "@/views/SecureViewAI";
 
 export default function SecureViewAIPage() {
     return <SecureViewAI />;
