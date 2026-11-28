@@ -81,7 +81,7 @@ function BlogSingle() {
                       <Link href="#" className="tags-item fw-semibold">Innovation</Link>
                     </div>
                   </div>
-                  <div className="d-flex align-items-center gap-12">
+                  {/* <div className="d-flex align-items-center gap-12">
                     <h6 className="text-body-1">Share:</h6>
                     <div className="tf-social justify-content-center">
                       <a href="https://x.com/" target="_blank" rel="noreferrer" className="social-item">
@@ -94,10 +94,10 @@ function BlogSingle() {
                         <i className="icon icon-linkedin-in"></i>
                       </a>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
 
-                <div className="post-comment mt-60" id="post-comment">
+                {/* <div className="post-comment mt-60" id="post-comment">
                   <h4 className="heading fw-semibold">Leave a Comment</h4>
                   <form className="form-cta style-2">
                     <div className="form-content">
@@ -118,7 +118,7 @@ function BlogSingle() {
                       <button type="submit" className="tf-btn">Submit Comment</button>
                     </div>
                   </form>
-                </div>
+                </div> */}
               </div>
             </div>
             <div className="col-lg-4">

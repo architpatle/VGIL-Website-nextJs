@@ -19,7 +19,7 @@ const ASPProgramSection = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="asp-title">
-            ASP (Application Service Provider) Program<br />
+            ASP (Application Service Provider) Program <br />
             Achieve more with <span className="highlight-red">VGST</span>
           </h2>
           <div className="title-underline">

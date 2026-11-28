@@ -22,7 +22,7 @@ export const PRODUCTS_DATA = [
   {
     slug: 'core-banking-solution',
     title: 'Core Banking Solution',
-    subtitle: 'Next-Generation Banking Enterprise Suit',
+    subtitle: 'Next-Generation Banking Enterprise Suite',
     shortDescription: 'Empower your financial institution with our robust, scalable, and secure core banking platform designed for modern banking needs.',
     icon: 'coins-solid',
     logo: eBankerImg,
@@ -214,7 +214,7 @@ export const PRODUCTS_DATA = [
     ],
     metrics: [
       { value: '24/7', label: 'Round the clock availability' },
-      { value: 'Compliance', label: 'PCI-DSS, HIPPA, CERT-IN' },
+      { value: 'Compliance', label: 'PCI-DSS, HIPAA, CERT-IN' },
       { value: 'SOCaaS', label: 'Security Operations Centre as a Service' }
     ]
   },

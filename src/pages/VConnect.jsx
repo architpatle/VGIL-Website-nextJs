@@ -264,7 +264,7 @@ function VConnect() {
                                 <div className="col-lg-7">
                                     <div style={{ paddingLeft: '20px' }} className="md-p-0 overview-desc">
                                         <p style={{ fontSize: '1.15rem', color: '#444', lineHeight: '1.8', marginBottom: '0' }}>
-                                            <span className="text-highlight-pill">VConnect</span> is a dedicated Virtual Private Network solution that uses broadband and 2G/3G/4G connectivity to deliver optimized and reliable network performance for modern enterprises.
+                                            <span className="text-highlight-pill">VConnect</span> is a dedicated Virtual Private Network solution that uses broadband and 4G/5G connectivity to deliver optimized and reliable network performance for modern enterprises.
                                         </p>
 
                                         {/* Red divider with a dot */}
@@ -1548,7 +1548,7 @@ function VConnect() {
             <div id="contact-section">
                 <CTABannerSection
                     title={`Transform Your Business Operations with ${product.title}`}
-                    subtitle={`Enable secure, reliable, and cost-effective network connectivity with intelligent failover, flexible connectivity options, and managed network services.w`}
+                    subtitle={`Enable secure, reliable, and cost-effective network connectivity with intelligent failover, flexible connectivity options, and managed network services.`}
                 />
             </div>
         </>

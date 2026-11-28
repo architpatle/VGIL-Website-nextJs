@@ -24,6 +24,7 @@ const videos = [
   {
     id: 'jaoOBodOPeE',
     title: "Behind the Scenes: Our MD Mr. Avinash Shende Shares Insights with Profit Mart's Avinash Gorakshakar",
+    thumbnail: 'hqdefault',
   },
   {
     id: 'dnlDZ18_M6g',
@@ -50,9 +51,9 @@ function VideoSection() {
         }}>
           {videos.map((video, index) => (
             <div key={index} className="video-card effectFade fadeUp">
-              <a 
-                href={`https://www.youtube.com/watch?v=${video.id}`} 
-                target="_blank" 
+              <a
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="video-thumb-link"
                 style={{
@@ -65,8 +66,8 @@ function VideoSection() {
                   backgroundColor: '#000'
                 }}
               >
-                <img 
-                  src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`} 
+                <img
+                  src={`https://img.youtube.com/vi/${video.id}/${video.thumbnail || 'maxresdefault'}.jpg`}
                   alt={video.title}
                   style={{
                     width: '100%',
@@ -76,7 +77,7 @@ function VideoSection() {
                   }}
                   className="thumb-img"
                 />
-                
+
                 {/* Play Button SVG */}
                 <div className="play-btn-overlay" style={{
                   position: 'absolute',
@@ -129,11 +130,11 @@ function VideoSection() {
                   zIndex: 1
                 }} />
               </a>
-              
+
               <div style={{ padding: '20px 5px' }}>
-                <h6 style={{ 
-                  fontSize: '17px', 
-                  lineHeight: '1.5', 
+                <h6 style={{
+                  fontSize: '17px',
+                  lineHeight: '1.5',
                   color: '#111827',
                   fontWeight: '700',
                   margin: 0,

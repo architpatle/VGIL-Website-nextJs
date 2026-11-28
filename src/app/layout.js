@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/fonts/fonts.css" />
         <link rel="stylesheet" href="/assets/icon/icomoon/style.css" />
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css" />
+        {/* <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css" /> */}
         <link rel="stylesheet" href="/assets/css/animate.css" />
         <link rel="stylesheet" href="/assets/css/slick.css" />
         <link rel="stylesheet" href="/assets/css/slick.theme.css" />
@@ -44,18 +44,7 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
         />
 
-        {/* Plugins */}
-        <Script
-          src="/assets/js/jquery.nice-select.min.js"
-          strategy="afterInteractive"
-        />
-
-        <Script
-          src="/assets/js/swiper-bundle.min.js"
-          strategy="afterInteractive"
-        />
-
-        <Script
+                <Script
           src="/assets/js/slick.min.js"
           strategy="afterInteractive"
         />
@@ -65,16 +54,7 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
         />
 
-        <Script
-          src="/assets/js/carousel.js"
-          strategy="afterInteractive"
-        />
-
-        <Script
-          src="/assets/js/infinityslide.js"
-          strategy="afterInteractive"
-        />
-
+        
         <Script
           src="/assets/js/ScrollSmooth.js"
           strategy="afterInteractive"
@@ -104,12 +84,6 @@ export default function RootLayout({ children }) {
 
         <Script
           src="/assets/js/main.js"
-          strategy="afterInteractive"
-        />
-
-        {/* Elfsight */}
-        <Script
-          src="https://elfsightcdn.com/platform.js"
           strategy="afterInteractive"
         />
       </body>

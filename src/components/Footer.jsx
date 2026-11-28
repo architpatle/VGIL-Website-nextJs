@@ -65,7 +65,7 @@ function Footer() {
 
 
             <a
-              href="https://www.instagram.com/virtualgalaxyinfotech/"
+              href="https://www.instagram.com/virtualgalaxyinfotech"
               target="_blank"
               rel="noreferrer"
               className="vg-social-link"

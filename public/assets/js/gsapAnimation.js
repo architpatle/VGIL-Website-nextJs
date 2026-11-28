@@ -603,21 +603,34 @@
         animationGrow();
     };
 
-    window.runGsapAnimations = function() {
+    window.runGsapAnimations = function () {
         ScrollTrigger.getAll().forEach(t => t.kill());
         if ($(".preloader").length) {
             loader();
         } else {
             runAnimations();
             const hash = window.location.hash;
-            if (hash && $(hash).length) {
-                setTimeout(() => {
-                    gsap.to(window, {
-                        duration: 1,
-                        scrollTo: hash,
-                        ease: "power2.out",
-                    });
-                }, 800);
+
+            if (hash && hash.length > 1) {
+                let target = null;
+
+                try {
+                    target = document.getElementById(
+                        decodeURIComponent(hash.slice(1))
+                    );
+                } catch {
+                    target = null;
+                }
+
+                if (target) {
+                    setTimeout(() => {
+                        gsap.to(window, {
+                            duration: 1,
+                            scrollTo: target,
+                            ease: "power2.out",
+                        });
+                    }, 800);
+                }
             }
         }
     };

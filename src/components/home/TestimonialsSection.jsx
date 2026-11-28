@@ -36,7 +36,7 @@ const TESTIMONIALS_DATA = [
     id: 3,
     image: tes3,
     stars: 0,
-    text: "I am very pleased with your Project Management capability. Your team has excellent communication skills and a fat response and turn around time. Highest work quality. I can say that VGIL is an honest and decent group of people with the highest work ethic I have ever seen for a development team.",
+    text: "I am very pleased with your Project Management capability. Your team has excellent communication skills and a fast response and turn around time. Highest work quality. I can say that VGIL is an honest and decent group of people with the highest work ethic I have ever seen for a development team.",
     name: "Mr. Arvind Deshpande",
     role: "CEO, The Yavatmal District Central Co. Op. Bank Limited"
   },
@@ -213,7 +213,7 @@ function TestimonialsSection() {
                 {TESTIMONIALS_DATA.map((item) => (
                   <div key={item.id} className="swiper-slide">
                     <div className="testimonial-image">
-                      <img src={item.image} alt={item.name} />
+                      <img src={item.image.src} alt={item.name} />
                     </div>
                   </div>
                 ))}
@@ -232,7 +232,7 @@ function TestimonialsSection() {
               &times;
             </button>
             <div className="testimonial-modal-image-wrapper">
-              <img src={activeTestimonial.image} alt={activeTestimonial.name} className="testimonial-modal-image" />
+              <img src={activeTestimonial.image.src} alt={activeTestimonial.name} className="testimonial-modal-image" />
             </div>
             <div className="testimonial-modal-content">
               <div className="testimonial-modal-rating">

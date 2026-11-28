@@ -312,7 +312,7 @@ const CareerPath = () => {
                 <div style={{ backgroundColor: '#f9f9f9', padding: '25px', borderRadius: '16px', border: '1px solid #eaeaea' }}>
                   <h4 style={{ fontWeight: '700', marginBottom: '10px' }}>Don't see a fit?</h4>
                   <p style={{ color: '#555', marginBottom: '20px' }}>Send your resume to our general talent pool and we'll reach out.</p>
-                  <a href="mailto:careers@vgipl.in" style={{ color: '#e10600', fontWeight: '700', textDecoration: 'none' }}>Email our recruiting team <i className="icon icon-arrow-right"></i></a>
+                  <a href="mailto:careers@vginfotech.ai" style={{ color: '#e10600', fontWeight: '700', textDecoration: 'none' }}>Email our recruiting team <i className="icon icon-arrow-right"></i></a>
                 </div>
               </div>
             </div>

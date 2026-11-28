@@ -9,31 +9,31 @@ const ipoDocuments = [
   {
     title: "Draft Red Herring Prospectus (DRHP)",
     date: "29 Oct 2024",
-    link: "https://www.vgipl.com/documents/VirtualGalaxy-DRHP-29-10-2024.pdf",
+    link: "/assets/.pdf/IPO/VirtualGalaxy-DRHP-29-10-2024.pdf", 
     thumbnail: "/assets/images/prospectus_thumbnail.png"
   },
   {
     title: "Addendum to the DRHP",
     date: "2024",
-    link: "https://www.vgipl.com/documents/Addendum-to-the-DRHP.pdf",
+    link: "/assets/.pdf/IPO/Addendum-to-the-DRHP.pdf",
     thumbnail: "/assets/images/prospectus_thumbnail.png"
   },
   {
     title: "Red Herring Prospectus (RHP)",
     date: "2025",
-    link: "https://www.vgipl.com/documents/RHP-%20Virtual%20Galaxy%20Infotech%20Limited.pdf",
+    link: "/assets/.pdf/IPO/RHP- Virtual Galaxy Infotech Limited.pdf",
     thumbnail: "/assets/images/prospectus_thumbnail.png"
   },
   {
     title: "Investor Presentation",
     date: "25 Mar 2025",
-    link: "https://www.vgipl.com/documents/Virtual%20Galaxy%20Investor%20Presentation%20-%2025032025.pdf",
+    link: "/assets/.pdf/IPO/Virtual Galaxy Investor Presentation - 25032025.pdf",
     thumbnail: "/assets/images/investor_presentation_thumbnail.png"
   },
   {
     title: "Prospectus",
     date: "2025",
-    link: "https://www.vgipl.com/documents/Virtual%20Galaxy_Prospectus.pdf",
+    link: "/assets/.pdf/IPO/Virtual Galaxy_Prospectus.pdf",
     thumbnail: "/assets/images/prospectus_thumbnail.png"
   }
 ];

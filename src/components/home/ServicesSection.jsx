@@ -133,7 +133,7 @@ function ServicesSection() {
                       <div className="list-tags services-section-accordian-list-tags">
                         <a href="#" className="tags-item fw-semibold">Banking Solutions</a>
                         <a href="#" className="tags-item fw-semibold">Manufacturing Support</a>
-                        <a href="#" className="tags-item fw-semibold">Business-Focused Solutionss</a>
+                        <a href="#" className="tags-item fw-semibold">Business-Focused Solutions</a>
                       </div>
                     </div>
                   </div>
@@ -179,7 +179,7 @@ function ServicesSection() {
                       <div className="list-tags services-section-accordian-list-tags">
                         <a href="#" className="tags-item fw-semibold">Automate Transactions Seamlessly</a>
                         <a href="#" className="tags-item fw-semibold">Intelligent Insights</a>
-                        <a href="#" className="tags-item fw-semibold">Intelligent Insights</a>
+                        {/* <a href="#" className="tags-item fw-semibold">Intelligent Insights</a> */}
                       </div>
                     </div>
                   </div>

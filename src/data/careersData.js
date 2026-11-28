@@ -23,12 +23,12 @@ export const CAREERS_DATA = [
     icon: 'paper-plane',
     heroImage: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800',
   },
-  {
-    slug: 'lets-connect',
-    title: 'Let\'s connect',
-    description: 'Reach out to our recruitment team for your next big step.',
-    icon: 'envelope-solid',
-    heroImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800',
-  },
+  // {
+  //   slug: 'lets-connect',
+  //   title: 'Let\'s connect',
+  //   description: 'Reach out to our recruitment team for your next big step.',
+  //   icon: 'envelope-solid',
+  //   heroImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800',
+  // },
 
 ];

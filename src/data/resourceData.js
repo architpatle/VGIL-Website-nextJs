@@ -182,7 +182,6 @@ export const RESOURCE_DATA = [
         name: 'Cybersecurity Launch',
         items: [
           { title: 'IPO-bound Virtual Galaxy Infotech launches Cyber Sentinel in cybersecurity push', link: 'https://mediabulletins.com/business/ipo-bound-virtual-galaxy-infotech-launches-cyber-sentinel-in-cybersecurity-push/' },
-          { title: 'Virtual Galaxy Infotech enters cybersecurity space with Cyber Sentinel ahead of IPO', link: 'https://hellokotpad.com/business/virtual-galaxy-infotech-enters-cybersecurity-space-with-cyber-sentinel-ahead-of-ipo/' },
           { title: 'Virtual Galaxy Infotech expands horizons with cybersecurity debut and Cyber Sentinel rollout', link: 'https://contentmediasolution.com/business/virtual-galaxy-infotech-expands-horizons-with-cybersecurity-debut-and-cyber-sentinel-rollout/' },
           { title: 'IPO-bound Virtual Galaxy Infotech announces strategic expansion into cybersecurity, unveils Cyber Sentinel', link: 'https://businessnewsthisweek.com/business/ipo-bound-virtual-galaxy-infotech-announces-strategic-expansion-into-cybersecurity-unveils-cyber-sentinel/' },
           { title: 'Virtual Galaxy Infotech enters cybersecurity space with Cyber Sentinel ahead of IPO', link: 'https://businessnewsweek.in/business/virtual-galaxy-infotech-enters-cybersecurity-space-with-cyber-sentinel-ahead-of-ipo/' }
@@ -209,8 +208,7 @@ export const RESOURCE_DATA = [
       {
         name: 'Awards and Recognition',
         items: [
-          { title: 'Top 10 Transformational Personalities Revolutionizing India', link: 'https://www.uniindia.com/top-10-transformational-personalities-revolutionizing-india/prnewswire/news/3399208.html' },
-          { title: 'Transformational Leaders in Indian Technology Sector', link: 'https://www.prnewswire.com/in/news-releases/top-10-transformational-personalities-revolutionizing-india-302384290.html' },
+          { title: 'Top 10 Transformational Personalities Revolutionizing India', link: 'https://www.prnewswire.com/in/news-releases/top-10-transformational-personalities-revolutionizing-india-302384290.html' },
           { title: 'Recognizing Excellence in Digital Transformation', link: 'https://www.devdiscourse.com/article/entertainment/3276661-top-10-transformational-personalities-revolutionizing-india' },
           { title: 'Virtual Galaxy Infotech - India Today PR Coverage', link: 'https://www.indiatoday.in/pr-newswire?rkey=20250225EN26598&filter=4315' },
           { title: 'Business Today: Corporate Milestones & Recognition', link: 'https://www.businesstoday.in/prnewswire?rkey=20250225EN26598&filter=2418' }

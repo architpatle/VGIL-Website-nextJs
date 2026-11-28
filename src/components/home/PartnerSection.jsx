@@ -83,7 +83,7 @@ function PartnerSection() {
                   flex: '1 1 100%'
                 }}
               >
-                Trusted by 100+ Top-Tier Organizations
+                Trusted by 200+ Top-Tier Organizations
               </p>
 
               </div>

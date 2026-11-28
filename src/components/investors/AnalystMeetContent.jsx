@@ -30,6 +30,38 @@ const AnalystMeetContent = () => {
   const meets = [
     {
       id: 'meet-1',
+      date: 'Nov 16, 2026',
+      theme: 'orange',
+      iconName: 'calendar',
+      files: [
+        {
+          title: 'Intimation Regarding Earnings Conference Call',
+          type: 'PDF',
+          url: '/assets/.pdf/Investor Analyst Meet/Nov 16, 2026/intimation_regarding_earnings_conference_call.pdf',
+          iconType: 'pdf'
+        },
+        {
+          title: 'Virtual Galaxy Infotech Q2 FY27 Investor Presentation',
+          type: 'PDF',
+          url: '/assets/.pdf/Investor Analyst Meet/Nov 16, 2026/Virtual_Galaxy_Infotech_Q2_FY27_Investor_presentation.pdf',
+          iconType: 'pdf'
+        },
+        {
+          title: 'Audio Recording - Investor Earning Conference Call Dated June 03, 2026',
+          type: 'AUDIO',
+          url: '/assets/recording/nov-26/actual-file-name.mp3',
+          iconType: 'audio'
+        },
+        {
+          title: 'Transcript Earnings Conference Call',
+          type: 'PDF',
+          url: '/assets/.pdf/Investor Analyst Meet/Nov 16, 2026/Transcript_Earnings_Conference_Call.pdf',
+          iconType: 'pdf'
+        },
+      ]
+    },
+    {
+      id: 'meet-1',
       date: 'Aug 21, 2026',
       theme: 'orange',
       iconName: 'calendar',

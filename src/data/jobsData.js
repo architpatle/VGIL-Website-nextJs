@@ -476,7 +476,7 @@ const jobs = {
         experience: "2-3 years",
 
         description: [
-            "Design and develop machine learning algorithms and deep learning applications and systems for [Company X].",
+            "Design and develop machine learning algorithms and deep learning applications and systems.",
             "Solve complex problems with multilayered data sets, and optimize existing machine learning libraries and frameworks.",
             "Collaborate with data scientists, administrators, data analysts, data engineers, and data architects on production systems and applications.",
             "Identify differences in data distribution that could potentially affect model performance in real-world applications.",
@@ -503,7 +503,7 @@ const jobs = {
         experience: "2-3 years",
 
         description: [
-            "Design and develop machine learning algorithms and deep learning applications and systems for [Company X].",
+            "Design and develop machine learning algorithms and deep learning applications and systems for.",
             "Solve complex problems with multilayered data sets, and optimize existing machine learning libraries and frameworks.",
             "Collaborate with data scientists, administrators, data analysts, data engineers, and data architects on production systems and applications.",
             "Identify differences in data distribution that could potentially affect model performance in real-world applications.",
