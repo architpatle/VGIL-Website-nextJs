@@ -6,10 +6,44 @@ import "../services-premium.css";
 
 import GlobalLayout from "@/components/GlobalLayout";
 
+
 export const metadata = {
-  title: "VGIL: IT Company & Services | Digital Solution | Technology Consulting",
-  description: "Virtual Galaxy Infotech",
+  metadataBase: new URL("https://www.vgipl.com"),
+
+  title: {
+    default: "Virtual Galaxy Infotech (VGIL)",
+    template: "%s | Virtual Galaxy Infotech (VGIL)",
+  },
+
+  description:
+    "Explore Virtual Galaxy Infotech (VGIL) for technology solutions, digital services, and IT consulting.",
+
+  openGraph: {
+    type: "website",
+    siteName: "Virtual Galaxy Infotech (VGIL)",
+    title: "Virtual Galaxy Infotech (VGIL)",
+    description:
+      "Explore Virtual Galaxy Infotech (VGIL) for technology solutions, digital services, and IT consulting.",
+    url: "/",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Virtual Galaxy Infotech (VGIL)",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Virtual Galaxy Infotech (VGIL)",
+    description:
+      "Explore Virtual Galaxy Infotech (VGIL) for technology solutions, digital services, and IT consulting.",
+    images: ["/opengraph-image.png"],
+  },
 };
+
 
 export default function RootLayout({ children }) {
   return (
@@ -44,7 +78,7 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
         />
 
-                <Script
+        <Script
           src="/assets/js/slick.min.js"
           strategy="afterInteractive"
         />
@@ -54,7 +88,7 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
         />
 
-        
+
         <Script
           src="/assets/js/ScrollSmooth.js"
           strategy="afterInteractive"
