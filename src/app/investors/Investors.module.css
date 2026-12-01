@@ -1,0 +1,183 @@
+.investorsPage {
+    color: #1a1a1a;
+}
+
+.container {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* Investor section */
+
+.investorsSection {
+    padding: 85px 0 105px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 38px;
+}
+
+.sectionEyebrow {
+    display: inline-block;
+    color: #ff2b2b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+}
+
+.sectionHeader h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #171717;
+}
+
+.sectionHeader>p {
+    max-width: 380px;
+    margin: 0 0 5px;
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Investor cards */
+
+.investorsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.investorCard {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 18px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.investorCard:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 43, 43, 0.3);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+}
+
+.investorLink {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+
+.logoWrapper {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+    background: #fafafa;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.investorLogo {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.cardContent h3 {
+    margin: 0 0 12px;
+    color: #202020;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.cardContent p {
+    margin: 0 0 24px;
+    color: #707070;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.exploreLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    color: #ff2b2b;
+    font-size: 14px;
+    font-weight: 700;
+    transition: gap 0.2s ease;
+}
+
+.investorCard:hover .exploreLink {
+    gap: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .investorsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 32px, 480px);
+    }
+
+    .investorsSection {
+        padding: 60px 0 75px;
+    }
+
+    .sectionHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .sectionHeader h2 {
+        font-size: 30px;
+    }
+
+    .investorsGrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .logoWrapper {
+        height: 140px;
+    }
+
+    .cardContent {
+        padding: 22px;
+    }
+}

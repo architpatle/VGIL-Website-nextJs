@@ -99,14 +99,25 @@ function Footer() {
               </span>
             </a>
           </div>
+
+          <div className="vg-footer-explore">
+            <ul>
+              <li><Link href="/products">Products</Link></li>
+              <li><Link href="/services">Services</Link></li>
+              <li><Link href="/investors">Investors</Link></li>
+              <li><Link href="/ipo">IPO</Link></li>
+              <li><Link href="/resource">Resources</Link></li>
+            </ul>
+          </div>
+
         </div>
 
         {/* ---- Bottom Bar ---- */}
         <div className="vg-footer-bottom">
 
           <ul className="vg-footer-nav">
+            <li><Link href="/">Home</Link></li>
             <li><Link href="/about">About</Link></li>
-            <li><Link href="/products/core-banking-solution">Products</Link></li>
             <li><Link href="/ai">AI</Link></li>
             <li><Link href="/contact">Contact</Link></li>
           </ul>

@@ -14,6 +14,12 @@ import { INVESTORS_DATA } from '../data/investorsData';
 import { RESOURCE_DATA } from '../data/resourceData';
 import { CAREERS_DATA } from '../data/careersData';
 
+import allProductsPreview from '../assets/Products-img/all-products.png';
+import allServicesPreview from '../../public/assets/images/services/all-services.png';
+import investorsOverview from '../assets/Investors-Info-img/investorsOverview.png';
+import allResources from '../../public/assets/images/resources/all-resources.png';
+import careersOverview from '../assets/careers-bg-img/careers-overview.jpg'
+
 function Navbar() {
   const [activeMega, setActiveMega] = useState(null); // 'products', 'services', etc.
   const [activeItem, setActiveItem] = useState(null);
@@ -110,60 +116,130 @@ function Navbar() {
   const getMegaData = (type) => {
     switch (type) {
       case 'products':
-        return PRODUCTS_DATA.map(p => ({
-          id: p.slug,
-          title: p.title,
-          description: p.shortDescription,
-          image: p.heroImage,
-          logo: p.logo,
-          link: `/products/${p.slug}`,
-          icon: p.icon || 'box',
-          imageFit: 'contain'
-        }));
+        return [
+          {
+            id: 'all-products',
+            title: 'All Products',
+            description:
+              'Explore our complete portfolio of innovative products and technology solutions.',
+            image: allProductsPreview,
+            logo: null,
+            link: '/products',
+            icon: 'all-products',
+            imageFit: 'contain'
+          },
+          ...PRODUCTS_DATA.map(p => ({
+            id: p.slug,
+            title: p.title,
+            description: p.shortDescription,
+            image: p.heroImage,
+            logo: p.logo,
+            link: `/products/${p.slug}`,
+            icon: p.icon || 'box',
+            imageFit: 'contain'
+          }))
+        ];
       case 'services':
-        return SERVICES_DATA.map(s => ({
-          id: s.slug,
-          title: s.title,
-          description: s.description,
-          image: s.heroImage,
-          logo: s.logo,
-          link: `/services/${s.slug}`,
-          icon: s.icon || 'cog',
-          imageFit: 'cover'
-        }));
+        return [
+          {
+            id: 'all-services',
+            title: 'All Services',
+            description:
+              'Explore our complete range of technology, infrastructure, and digital transformation services.',
+            image: allServicesPreview,
+            logo: null,
+            link: '/services',
+            icon: 'all-services',
+            imageFit: 'cover'
+          },
+          ...SERVICES_DATA.map(s => ({
+            id: s.slug,
+            title: s.title,
+            description: s.description,
+            image: s.heroImage,
+            logo: s.logo,
+            link: `/services/${s.slug}`,
+            icon: s.icon || 'cog',
+            imageFit: 'cover'
+          }))
+        ];
+
       case 'investors':
-        return INVESTORS_DATA.map(i => ({
-          id: i.slug,
-          title: i.title,
-          description: i.desc,
-          image: i.heroImage,
-          logo: i.logo,
-          link: `/investors/${i.slug}`,
-          icon: i.icon || 'chart-line',
-          imageFit: 'cover'
-        }));
+        return [
+          {
+            id: 'investor-overview',
+            title: 'Investor Overview',
+            description:
+              'Explore investor information, financial disclosures, corporate governance, annual reports, and shareholder resources.',
+            image: investorsOverview,
+            logo: null,
+            link: '/investors',
+            icon: 'investor-overview',
+            imageFit: 'cover'
+          },
+          ...INVESTORS_DATA.map(i => ({
+            id: i.slug,
+            title: i.title,
+            description: i.desc,
+            image: i.heroImage,
+            logo: i.logo,
+            link: `/investors/${i.slug}`,
+            icon: i.icon || 'chart-line',
+            imageFit: 'cover'
+          }))
+        ];
+
       case 'resource':
-        return RESOURCE_DATA.map(r => ({
-          id: r.slug,
-          title: r.title,
-          description: r.description || r.shortDescription,
-          image: r.heroImage,
-          logo: r.logo,
-          link: `/resource/${r.slug}`,
-          icon: r.icon || 'file-alt',
-          imageFit: 'cover'
-        }));
+        return [
+          {
+            id: 'all-resources',
+            title: 'All Resources',
+            description:
+              'Explore our latest news, blogs, press coverage, media resources, and video coverage.',
+            image: allResources,
+            logo: null,
+            link: '/resource',
+            icon: 'all-resources',
+            imageFit: 'cover'
+          },
+          ...RESOURCE_DATA.map(r => ({
+            id: r.slug,
+            title: r.title,
+            description: r.description || r.desc || r.shortDescription,
+            image: r.heroImage,
+            logo: r.logo,
+            link: `/resource/${r.slug}`,
+            icon: r.icon || 'file-alt',
+            imageFit: 'cover'
+          }))
+        ];
+
+
       case 'careers':
-        return CAREERS_DATA.map(c => ({
-          id: c.slug,
-          title: c.title,
-          description: c.description,
-          image: c.heroImage,
-          logo: null,
-          link: c.slug === 'lets-connect' ? '/contact' : `/careers/${c.slug}`,
-          icon: c.icon || 'users',
-          imageFit: 'cover'
-        }));
+        return [
+          {
+            id: 'careers-overview',
+            title: 'Careers Overview',
+            description:
+              'Explore careers at Virtual Galaxy, discover our people and culture, and find your next opportunity.',
+            image: careersOverview,
+            logo: null,
+            link: '/careers',
+            icon: 'careers-overview',
+            imageFit: 'cover'
+          },
+          ...CAREERS_DATA.map(c => ({
+            id: c.slug,
+            title: c.title,
+            description: c.description,
+            image: c.heroImage,
+            logo: null,
+            link: c.slug === 'lets-connect' ? '/contact' : `/careers/${c.slug}`,
+            icon: c.icon || 'users',
+            imageFit: 'cover'
+          }))
+        ];
+
       default:
         return [];
     }
@@ -194,7 +270,190 @@ function Navbar() {
                     style={{ textDecoration: 'none' }}
                   >
                     <div className={styles.categoryIcon}>
-                      <i className={`icon icon-${item.icon}`}></i>
+
+                      {item.id === 'careers-overview' ? (
+                        <svg
+                          viewBox="0 0 48 48"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="24"
+                            cy="15"
+                            r="7"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <path
+                            d="M10 40C10 32 16 27 24 27C32 27 38 32 38 40"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M34 10L37 7M37 7L40 10M37 7V15"
+                            stroke="currentColor"
+                            strokeWidth="2.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      ) : item.id === 'all-resources' ? (
+
+                        <svg
+                          viewBox="0 0 48 48"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M13 8H29L37 16V39H13V8Z"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M29 8V16H37"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M19 23H31M19 29H31M19 35H27"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M7 14V43H31"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      ) : item.id === 'investor-overview' ? (
+                        <svg
+                          viewBox="0 0 48 48"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="17"
+                            cy="15"
+                            r="6"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <circle
+                            cx="34"
+                            cy="18"
+                            r="4"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <path
+                            d="M5 39V35C5 29.5 9.5 25 15 25H19C24.5 25 29 29.5 29 35V39H5Z"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M30 27C31.2 26.4 32.5 26 34 26C39 26 43 30 43 35V39H34"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      ) : item.id === 'all-products' ? (
+
+                        <svg
+                          viewBox="0 0 48 48"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M24 4L42 14V34L24 44L6 34V14L24 4Z"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M24 4V24M6 14L24 24L42 14M24 24V44"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M15 19L24 14L33 19M15 29L24 34L33 29"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      ) : item.id === 'all-services' ? (
+                        <svg
+                          viewBox="0 0 48 48"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            x="5"
+                            y="5"
+                            width="15"
+                            height="15"
+                            rx="3"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <rect
+                            x="28"
+                            y="5"
+                            width="15"
+                            height="15"
+                            rx="3"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <rect
+                            x="5"
+                            y="28"
+                            width="15"
+                            height="15"
+                            rx="3"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <rect
+                            x="28"
+                            y="28"
+                            width="15"
+                            height="15"
+                            rx="3"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                          />
+                          <path
+                            d="M20 12.5H28M12.5 20V28M35.5 20V28M20 35.5H28"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      ) : (
+                        <i className={`icon icon-${item.icon}`}></i>
+                      )
+                      }
                     </div>
                     <span>{item.title}</span>
                   </Link>
@@ -269,7 +528,7 @@ function Navbar() {
               <Link href="/about" className={styles.menuLink}>About Us</Link>
             </li>
             <li
-              className={styles.menuItem}
+              className={`${styles.menuItem} ${activeMega === 'products' ? styles.menuItemActive : ''}`}
               onMouseEnter={() => handleMenuHover('products')}
               onMouseLeave={() => setActiveMega(null)}
             >
@@ -279,10 +538,10 @@ function Navbar() {
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              {activeMega === 'products' && renderMegaMenu('products')}
+              {renderMegaMenu('products')}
             </li>
             <li
-              className={styles.menuItem}
+              className={`${styles.menuItem} ${activeMega === 'services' ? styles.menuItemActive : ''}`}
               onMouseEnter={() => handleMenuHover('services')}
               onMouseLeave={() => setActiveMega(null)}
             >
@@ -292,10 +551,10 @@ function Navbar() {
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              {activeMega === 'services' && renderMegaMenu('services')}
+              {renderMegaMenu('services')}
             </li>
             <li
-              className={styles.menuItem}
+              className={`${styles.menuItem} ${activeMega === 'investors' ? styles.menuItemActive : ''}`}
               onMouseEnter={() => handleMenuHover('investors')}
               onMouseLeave={() => setActiveMega(null)}
             >
@@ -305,13 +564,13 @@ function Navbar() {
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              {activeMega === 'investors' && renderMegaMenu('investors')}
+              {renderMegaMenu('investors')}
             </li>
             <li className={styles.menuItem}>
               <Link href="/ipo" className={styles.menuLink}>IPO</Link>
             </li>
             <li
-              className={styles.menuItem}
+              className={`${styles.menuItem} ${activeMega === 'resource' ? styles.menuItemActive : ''}`}
               onMouseEnter={() => handleMenuHover('resource')}
               onMouseLeave={() => setActiveMega(null)}
             >
@@ -321,10 +580,10 @@ function Navbar() {
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              {activeMega === 'resource' && renderMegaMenu('resource')}
+              {renderMegaMenu('resource')}
             </li>
             <li
-              className={styles.menuItem}
+              className={`${styles.menuItem} ${activeMega === 'careers' ? styles.menuItemActive : ''}`}
               onMouseEnter={() => handleMenuHover('careers')}
               onMouseLeave={() => setActiveMega(null)}
             >
@@ -334,7 +593,7 @@ function Navbar() {
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              {activeMega === 'careers' && renderMegaMenu('careers')}
+              {renderMegaMenu('careers')}
             </li>
           </ul>
         </div>

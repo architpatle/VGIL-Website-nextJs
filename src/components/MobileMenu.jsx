@@ -9,6 +9,8 @@ import vgilLogo from "../assets/home/ownwer-img/vg-logo-2.png";
 
 import { getImageSrc } from "../utils/getImageSrc";
 
+import investorsOverview from '../assets/Investors-Info-img/investorsOverview.png'
+
 function MobileMenu() {
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -263,15 +265,84 @@ function MobileMenu() {
                   <span className={`new-mb-arrow ${openDropdown === 'products' ? 'open' : ''}`}>&#10095;</span>
                 </div>
                 <div className={`new-mb-submenu ${openDropdown === 'products' ? 'show' : ''}`}>
-                  {MENU_DATA.products.map((item, idx) => (
-                    <Link href={item.link} key={idx} className="new-mb-subcard" onClick={closeMenu}>
-                      {item.logo ? (
-                        <img src={getImageSrc(item.logo)} alt={item.name} className="new-mb-sublogo" />
+                  {[
+                    {
+                      id: 'all-products',
+                      name: 'All Products',
+                      link: '/products',
+                      icon: null,
+                      logo: null,
+                    },
+                    ...MENU_DATA.products,
+                  ].map((item, idx) => (
+                    <Link
+                      href={item.link}
+                      key={item.id || item.slug || item.link || idx}
+                      className="new-mb-subcard"
+                      onClick={closeMenu}
+                    >
+                      {item.id === 'all-products' ? (
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <svg
+                            viewBox="0 0 48 48"
+                            width="28"
+                            height="28"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M24 4L42 14V34L24 44L6 34V14L24 4Z"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M24 4V24M6 14L24 24L42 14M24 24V44"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M15 19L24 14L33 19M15 29L24 34L33 29"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      ) : item.logo ? (
+                        <img
+                          src={getImageSrc(item.logo)}
+                          alt={item.name}
+                          className="new-mb-sublogo"
+                        />
                       ) : (
-                        <div className="new-mb-sublogo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f0f0', borderRadius: '4px' }}>
-                          <i className={`icon icon-${item.icon || 'box'}`} style={{ color: '#888' }}></i>
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <i
+                            className={`icon icon-${item.icon || 'box'}`}
+                            style={{ color: '#888' }}
+                          />
                         </div>
                       )}
+
                       <span className="new-mb-subtitle">{item.name}</span>
                     </Link>
                   ))}
@@ -284,13 +355,77 @@ function MobileMenu() {
                   <span className={`new-mb-arrow ${openDropdown === 'services' ? 'open' : ''}`}>&#10095;</span>
                 </div>
                 <div className={`new-mb-submenu ${openDropdown === 'services' ? 'show' : ''}`}>
-                  {MENU_DATA.services.map((item, idx) => (
-                    <Link href={item.link} key={idx} className="new-mb-subcard" onClick={closeMenu}>
-                      {item.logo ? (
-                        <img src={getImageSrc(item.logo)} alt={item.name} className="new-mb-sublogo" />
+                  {[
+                    {
+                      id: 'all-services',
+                      name: 'All Services',
+                      link: '/services',
+                      icon: null,
+                      logo: null,
+                    },
+                    ...MENU_DATA.services,
+                  ].map((item, idx) => (
+                    <Link
+                      href={item.link}
+                      key={item.id || item.slug || item.link || idx}
+                      className="new-mb-subcard"
+                      onClick={closeMenu}
+                    >
+                      {item.id === 'all-services' ? (
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#eef4ff',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <svg
+                            viewBox="0 0 48 48"
+                            width="28"
+                            height="28"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <rect x="5" y="5" width="15" height="15" rx="3"
+                              stroke="#1260D8" strokeWidth="2.8" />
+                            <rect x="28" y="5" width="15" height="15" rx="3"
+                              stroke="#1260D8" strokeWidth="2.8" />
+                            <rect x="5" y="28" width="15" height="15" rx="3"
+                              stroke="#1260D8" strokeWidth="2.8" />
+                            <rect x="28" y="28" width="15" height="15" rx="3"
+                              stroke="#1260D8" strokeWidth="2.8" />
+                            <path
+                              d="M20 12.5H28M12.5 20V28M35.5 20V28M20 35.5H28"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </div>
+                      ) : item.logo ? (
+                        <img
+                          src={getImageSrc(item.logo)}
+                          alt={item.name}
+                          className="new-mb-sublogo"
+                        />
                       ) : (
-                        <div className="new-mb-sublogo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f0f0', borderRadius: '4px' }}>
-                          <i className={`icon icon-${item.icon || 'cog'}`} style={{ color: '#888' }}></i>
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <i
+                            className={`icon icon-${item.icon || 'cog'}`}
+                            style={{ color: '#888' }}
+                          ></i>
                         </div>
                       )}
                       <span className="new-mb-subtitle">{item.name}</span>
@@ -304,20 +439,100 @@ function MobileMenu() {
                   Investors Info
                   <span className={`new-mb-arrow ${openDropdown === 'investors' ? 'open' : ''}`}>&#10095;</span>
                 </div>
+
                 <div className={`new-mb-submenu ${openDropdown === 'investors' ? 'show' : ''}`}>
-                  {MENU_DATA.investors.map((item, idx) => (
-                    <Link href={item.link} key={idx} className="new-mb-subcard" onClick={closeMenu}>
-                      {item.logo ? (
-                        <img src={getImageSrc(item.logo)} alt={item.name} className="new-mb-sublogo" />
+                  {[
+                    {
+                      id: 'investor-overview',
+                      name: 'Investor Overview',
+                      link: '/investors',
+                      icon: investorsOverview,
+                      logo: investorsOverview,
+                    },
+                    ...MENU_DATA.investors,
+                  ].map((item, idx) => (
+                    <Link
+                      href={item.link}
+                      key={item.id || item.slug || item.link || idx}
+                      className="new-mb-subcard"
+                      onClick={closeMenu}
+                    >
+                      {item.id === 'investor-overview' ? (
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <svg
+                            viewBox="0 0 48 48"
+                            width="28"
+                            height="28"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <circle
+                              cx="17"
+                              cy="15"
+                              r="6"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                            />
+                            <circle
+                              cx="34"
+                              cy="18"
+                              r="4"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                            />
+                            <path
+                              d="M5 39V35C5 29.5 9.5 25 15 25H19C24.5 25 29 29.5 29 35V39H5Z"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M30 27C31.2 26.4 32.5 26 34 26C39 26 43 30 43 35V39H34"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      ) : item.logo ? (
+                        <img
+                          src={getImageSrc(item.logo)}
+                          alt={item.name}
+                          className="new-mb-sublogo"
+                        />
                       ) : (
-                        <div className="new-mb-sublogo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f0f0', borderRadius: '4px' }}>
-                          <i className={`icon icon-${item.icon || 'chart-line'}`} style={{ color: '#888' }}></i>
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <i
+                            className={`icon icon-${item.icon || 'chart-line'}`}
+                            style={{ color: '#888' }}
+                          />
                         </div>
                       )}
+
                       <span className="new-mb-subtitle">{item.name}</span>
                     </Link>
                   ))}
                 </div>
+
               </li>
 
               <li className="new-mb-item">
@@ -333,15 +548,91 @@ function MobileMenu() {
                   <span className={`new-mb-arrow ${openDropdown === 'resource' ? 'open' : ''}`}>&#10095;</span>
                 </div>
                 <div className={`new-mb-submenu ${openDropdown === 'resource' ? 'show' : ''}`}>
-                  {MENU_DATA.resource.map((item, idx) => (
-                    <Link href={item.link} key={idx} className="new-mb-subcard" onClick={closeMenu}>
-                      {item.logo ? (
-                        <img src={getImageSrc(item.logo)} alt={item.name} className="new-mb-sublogo" />
+                  {[
+                    {
+                      id: 'all-resources',
+                      name: 'All Resources',
+                      link: '/resources',
+                      icon: null,
+                      logo: null,
+                    },
+                    ...MENU_DATA.resource,
+                  ].map((item, idx) => (
+                    <Link
+                      href={item.link}
+                      key={item.id || item.slug || item.link || idx}
+                      className="new-mb-subcard"
+                      onClick={closeMenu}
+                    >
+                      {item.id === 'all-resources' ? (
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <svg
+                            viewBox="0 0 48 48"
+                            width="28"
+                            height="28"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M13 8H29L37 16V39H13V8Z"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M29 8V16H37"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M19 23H31M19 29H31M19 35H27"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M7 14V43H31"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      ) : item.logo ? (
+                        <img
+                          src={getImageSrc(item.logo)}
+                          alt={item.name}
+                          className="new-mb-sublogo"
+                        />
                       ) : (
-                        <div className="new-mb-sublogo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f0f0', borderRadius: '4px' }}>
-                          <i className={`icon icon-${item.icon || 'file-alt'}`} style={{ color: '#888' }}></i>
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <i
+                            className={`icon icon-${item.icon || 'file-alt'}`}
+                            style={{ color: '#888' }}
+                          />
                         </div>
                       )}
+
                       <span className="new-mb-subtitle">{item.name}</span>
                     </Link>
                   ))}
@@ -353,16 +644,84 @@ function MobileMenu() {
                   Careers
                   <span className={`new-mb-arrow ${openDropdown === 'careers' ? 'open' : ''}`}>&#10095;</span>
                 </div>
+
                 <div className={`new-mb-submenu ${openDropdown === 'careers' ? 'show' : ''}`}>
-                  {CAREERS_DATA.map((item, idx) => (
-                    <Link href={item.slug === 'lets-connect' ? '/contact' : `/careers/${item.slug}`} key={idx} className="new-mb-subcard" onClick={closeMenu}>
-                      <div className="new-mb-sublogo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f0f0', borderRadius: '4px' }}>
-                        <i className={`icon icon-${item.icon || 'users'}`} style={{ color: '#888' }}></i>
-                      </div>
+                  {[
+                    {
+                      id: 'careers-overview',
+                      title: 'Careers Overview',
+                      link: '/careers',
+                    },
+                    ...CAREERS_DATA.map(item => ({
+                      ...item,
+                      link: item.slug === 'lets-connect'
+                        ? '/contact'
+                        : `/careers/${item.slug}`,
+                    })),
+                  ].map((item, idx) => (
+                    <Link
+                      href={item.link}
+                      key={item.id || item.slug || idx}
+                      className="new-mb-subcard"
+                      onClick={closeMenu}
+                    >
+                      {item.id === 'careers-overview' ? (
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <svg
+                            viewBox="0 0 48 48"
+                            width="28"
+                            height="28"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <circle cx="24" cy="15" r="7" stroke="#1260D8" strokeWidth="2.8" />
+                            <path
+                              d="M10 40C10 32 16 27 24 27C32 27 38 32 38 40"
+                              stroke="#1260D8"
+                              strokeWidth="2.8"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M34 10L37 7M37 7L40 10M37 7V15"
+                              stroke="#1260D8"
+                              strokeWidth="2.4"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      ) : (
+                        <div
+                          className="new-mb-sublogo"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: '#f0f0f0',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <i
+                            className={`icon icon-${item.icon || 'users'}`}
+                            style={{ color: '#888' }}
+                          />
+                        </div>
+                      )}
+
                       <span className="new-mb-subtitle">{item.title}</span>
                     </Link>
                   ))}
                 </div>
+
               </li>
 
               <li className="new-mb-item">
