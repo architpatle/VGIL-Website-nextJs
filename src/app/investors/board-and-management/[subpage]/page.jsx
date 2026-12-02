@@ -1,4 +1,5 @@
 
+import { notFound } from "next/navigation";
 import BoardManagement from "@/views/BoardManagement";
 
 const SUBPAGE_METADATA = {
@@ -24,15 +25,19 @@ const SUBPAGE_METADATA = {
     },
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return Object.keys(SUBPAGE_METADATA).map((subpage) => ({
+        subpage,
+    }));
+}
+
 export async function generateMetadata({ params }) {
     const { subpage } = await params;
     const page = SUBPAGE_METADATA[subpage];
 
-    if (!page) {
-        return {
-            title: "Board & Management | Investor Relations",
-        };
-    }
+    if (!page) notFound();
 
     return {
         title: page.title,
@@ -45,6 +50,8 @@ export async function generateMetadata({ params }) {
 
 export default async function BoardManagementSubpage({ params }) {
     const { subpage } = await params;
+
+    if (!SUBPAGE_METADATA[subpage]) notFound();
 
     return <BoardManagement subpage={subpage} />;
 }

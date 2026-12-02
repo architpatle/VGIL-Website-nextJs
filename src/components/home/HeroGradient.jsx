@@ -97,7 +97,7 @@ function HeroGradient() {
             With AI-powered execution, we transform ideas into scalable products that drive success in the Tech-world. <br />Built for performance, designed for long-term growth.
           </p>
           <div className="bot-btns effectFade fadeRotateX">
-            <Link href="/services/application-development" className="tf-btn">
+            <Link href="/services" className="tf-btn">
               Explore Services
             </Link>
             <a href="#pricing" className="tf-btn-2">

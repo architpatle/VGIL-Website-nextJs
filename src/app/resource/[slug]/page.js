@@ -1,5 +1,15 @@
+
+import { notFound } from "next/navigation";
 import ResourceSingle from "@/views/ResourceSingle";
 import { RESOURCE_DATA } from "@/data/resourceData";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return RESOURCE_DATA.map((resource) => ({
+    slug: resource.slug,
+  }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -8,12 +18,7 @@ export async function generateMetadata({ params }) {
     (item) => item.slug === slug
   );
 
-  if (!resource) {
-    return {
-      title: "Resource Not Found",
-      description: "The requested resource could not be found.",
-    };
-  }
+  if (!resource) notFound();
 
   return {
     title: `${resource.title} | VGIL Resources`,
@@ -26,6 +31,12 @@ export async function generateMetadata({ params }) {
 
 export default async function ResourceSinglePage({ params }) {
   const { slug } = await params;
+
+  const resource = RESOURCE_DATA.find(
+    (item) => item.slug === slug
+  );
+
+  if (!resource) notFound();
 
   return <ResourceSingle slug={slug} />;
 }
