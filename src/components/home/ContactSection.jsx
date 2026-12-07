@@ -16,6 +16,7 @@ function CountryDropdown({
   onChange,
   options,
   mode = 'country',
+  id,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -36,8 +37,12 @@ function CountryDropdown({
       ref={dropdownRef}
     >
       <button
+        id={id}
         type="button"
         className="country-dropdown-trigger"
+        aria-label={mode === "phone" ? "Phone country code" : "Country"}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
       >
         <span className="country-selected-content">
@@ -291,48 +296,59 @@ function ContactSection() {
               <form className="form-contact effectFade fadeUp" onSubmit={handleSubmit}>
                 <h3 className="heading fw-semibold">Fill this form below</h3>
 
-                <fieldset className="mb-21">
-                  <label className="fw-semibold text-body-3">Your Name</label>
+                <div className="mb-21">
+                  <label htmlFor="contact-name" className="fw-semibold text-body-3">
+                    Your Name
+                  </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
                     placeholder="Enter your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                    aria-required="true"
                     required
                   />
-                </fieldset>
+                </div>
 
-                <fieldset className="mb-21">
-                  <label className="fw-semibold text-body-3">Email address</label>
+                <div className="mb-21">
+                  <label htmlFor="contact-email" className="fw-semibold text-body-3">
+                    Email address
+                  </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
                     placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    aria-required="true"
                     required
                   />
-                </fieldset>
+                </div>
 
-                <fieldset className="mb-21">
-                  <label className="fw-semibold text-body-3">
+                <div className="mb-21">
+                  <label htmlFor="contact-phone" className="fw-semibold text-body-3">
                     Your Phone
                   </label>
-
                   <div className="phone-input-wrapper">
-
                     <CountryDropdown
+                      id="contact-phone-country"
                       value={selectedPhoneCountry}
                       onChange={setSelectedPhoneCountry}
                       options={countryOptions}
                       mode="phone"
                     />
-
                     <input
+                      id="contact-phone"
+                      name="phone"
                       type="tel"
                       className="phone-number-input"
                       value={phoneNumber}
                       onChange={(e) => {
-                        // Allow digits only
                         const value = e.target.value.replace(/\D/g, '');
                         setPhoneNumber(value);
                       }}
@@ -340,40 +356,52 @@ function ContactSection() {
                       inputMode="numeric"
                       autoComplete="tel"
                       pattern="[0-9]*"
+                      aria-required="true"
                       required
                     />
-
                   </div>
-                </fieldset>
+                </div>
 
-                <fieldset className="mb-21">
-                  <label className="fw-semibold text-body-3">
+                <div className="mb-21">
+                  <label htmlFor="contact-country" className="fw-semibold text-body-3">
                     Country
                   </label>
-
                   <CountryDropdown
+                    id="contact-country"
                     value={selectedCountry}
                     onChange={setSelectedCountry}
                     options={countryOptions}
                     mode="country"
                   />
-                </fieldset>
+                </div>
 
-                <fieldset className="mb-18">
-                  <label className="fw-semibold text-body-3">More About The Project</label>
+                <div className="mb-18">
+                  <label htmlFor="contact-message" className="fw-semibold text-body-3">
+                    More About The Project
+                  </label>
                   <textarea
+                    id="contact-message"
                     name="text"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
+                    aria-required="true"
                     required
-                  ></textarea>
-                </fieldset>
+                  />
+                </div>
 
                 <div
                   className="attachment d-flex gap-8 align-items-center"
                   onClick={handleAttachmentClick}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleAttachmentClick();
+                    }
+                  }}
                   role="button"
                   tabIndex={0}
+                  aria-controls="contact-attachment"
+                  aria-label="Add an attachment"
                 >
                   <svg
                     width="20"
@@ -395,12 +423,15 @@ function ContactSection() {
                 </div>
 
                 <input
+                  id="contact-attachment"
+                  name="attachment"
                   ref={fileInputRef}
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
                   onChange={handleFileChange}
                   style={{ display: 'none' }}
                 />
+
                 <div className=" d-flex justify-center">
                   <button
                     type="submit"
@@ -411,7 +442,11 @@ function ContactSection() {
                   </button>
                 </div>
                 {submitStatus && (
-                  <div className={`contact-form-status ${submitStatus.type}`}>
+                  <div
+                    className={`contact-form-status ${submitStatus.type}`}
+                    role="alert"
+                    aria-live="polite"
+                  >
                     {submitStatus.message}
                   </div>
                 )}

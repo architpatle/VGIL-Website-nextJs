@@ -952,6 +952,7 @@ function AIPage() {
                         <span className="font-monospace" style={{ color: '#fd3a25' }}>{learningRate}</span>
                       </div>
                       <input
+                        id="learning-rate"
                         type="range"
                         min="0.0001"
                         max="0.01"
@@ -968,6 +969,7 @@ function AIPage() {
                         <span className="font-monospace" style={{ color: '#fd3a25' }}>{contextWindow} tokens</span>
                       </div>
                       <input
+                        id="context-window"
                         type="range"
                         min="2048"
                         max="32768"
@@ -984,6 +986,7 @@ function AIPage() {
                         <span className="font-monospace" style={{ color: '#fd3a25' }}>{temperature}</span>
                       </div>
                       <input
+                        id="temperature"
                         type="range"
                         min="0.1"
                         max="1.5"
@@ -1000,6 +1003,7 @@ function AIPage() {
                         <span className="font-monospace" style={{ color: '#fd3a25' }}>{neuralDensity}%</span>
                       </div>
                       <input
+                        id="neural-density"
                         type="range"
                         min="50"
                         max="100"
@@ -1056,7 +1060,13 @@ function AIPage() {
                       <div style={{ width: '38px' }}></div>
                     </div>
 
-                    <div className="terminal-content">
+                    <div
+                      className="terminal-content"
+                      role="log"
+                      aria-live="polite"
+                      aria-relevant="additions"
+                      aria-label="Terminal output"
+                    >
                       {history.map((log, index) => {
                         let colorClass = '#cbd5e1';
                         let prefix = '';
@@ -1088,6 +1098,9 @@ function AIPage() {
 
                     <form onSubmit={handleCommandSubmit} className="terminal-input-row">
                       <span className="prompt-symbol">&gt;</span>
+                      <label htmlFor="terminal-input" className="visually-hidden">
+                        Enter a terminal command
+                      </label>
                       <input
                         id="terminal-input"
                         type="text"
@@ -1100,7 +1113,10 @@ function AIPage() {
                         autoCapitalize="off"
                         spellCheck="false"
                       />
-                      <button type="submit" style={{ background: 'transparent', border: 'none', color: '#fd3a25', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+                      <button
+                        type="submit"
+                        aria-label="Submit command"
+                        style={{ background: 'transparent', border: 'none', color: '#fd3a25', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
                         <Send size={16} />
                       </button>
                     </form>

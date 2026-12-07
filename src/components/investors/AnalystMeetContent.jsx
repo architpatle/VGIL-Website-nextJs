@@ -416,6 +416,8 @@ const AnalystMeetContent = () => {
                   <div className="am-audio-timeline">
                     <span className="am-audio-time">{formatTime(currentTime)}</span>
                     <input
+                      id="audio-timeline"
+                      aria-label="Audio playback position"
                       type="range"
                       min={0}
                       max={duration || 100}
@@ -425,7 +427,6 @@ const AnalystMeetContent = () => {
                       style={{
                         background: `linear-gradient(to right, #ff4d00 ${(currentTime / (duration || 100)) * 100}%, #e2e8f0 ${(currentTime / (duration || 100)) * 100}%)`
                       }}
-                      aria-label="Playback seek progress"
                     />
                     <span className="am-audio-time">{formatTime(duration)}</span>
                   </div>
@@ -453,6 +454,8 @@ const AnalystMeetContent = () => {
                         {isMuted || volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}
                       </button>
                       <input
+                        id="audio-volume"
+                        aria-label="Audio volume"
                         type="range"
                         min={0}
                         max={1}
@@ -463,7 +466,6 @@ const AnalystMeetContent = () => {
                         style={{
                           background: `linear-gradient(to right, #ff4d00 ${(isMuted ? 0 : volume) * 100}%, #e2e8f0 ${(isMuted ? 0 : volume) * 100}%)`
                         }}
-                        aria-label="Volume slider"
                       />
                     </div>
                   </div>

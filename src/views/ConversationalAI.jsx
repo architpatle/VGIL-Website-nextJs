@@ -551,6 +551,12 @@ function ConversationalAI() {
               overflow: hidden;
               margin-left: 60px;
               cursor: pointer;
+              background: #ffffff;
+              border: 1px solid rgba(0,0,0,0.04);
+              color: inherit;
+              font: inherit;
+              text-align: left;
+              width: calc(100% - 60px);
             }
             .timeline-card:hover {
               transform: translateX(10px);
@@ -699,12 +705,15 @@ function ConversationalAI() {
                       </p>
                       <div className="slider-indicators">
                         {currentModules.map((_, idx) => (
-                          <div
+                          <button
                             key={idx}
+                            type="button"
                             className={`slider-dot ${activeModule === idx ? 'active' : ''}`}
                             onClick={() => setActiveModule(idx)}
+                            aria-label={`Go to module ${idx + 1}: ${currentModules[idx]?.title}`}
+                            aria-current={activeModule === idx ? 'step' : undefined}
                             style={{ cursor: 'pointer' }}
-                          ></div>
+                          ></button>
                         ))}
                       </div>
                     </div>
@@ -728,33 +737,36 @@ function ConversationalAI() {
                   <div className="timeline-line"></div>
 
                   {currentModules.map((mod, idx) => (
-                    <div key={idx} className={`timeline-card-wrap ${activeModule === idx ? 'active' : ''}`}>
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`timeline-card ${activeModule === idx ? 'active' : ''}`}
+                      onClick={() => setActiveModule(idx)}
+                      aria-pressed={activeModule === idx}
+                    >
                       <div className="timeline-dot"></div>
-                      <div
-                        className={`timeline-card ${activeModule === idx ? 'active' : ''}`}
-                        onClick={() => setActiveModule(idx)}
-                      >
-                        <div className="timeline-icon-circle">
-                          {mod.icon}
-                        </div>
-                        <div className="timeline-content">
-                          <h4 className="timeline-title">{mod.title}</h4>
-                          <div
-                            className="timeline-subtitle-wrap"
-                            style={{
-                              maxHeight: activeModule === idx ? '250px' : '0px',
-                              opacity: activeModule === idx ? 1 : 0,
-                              marginTop: activeModule === idx ? '12px' : '0'
-                            }}
-                          >
-                            <p className="timeline-subtitle">{mod.subtitle}</p>
-                          </div>
-                        </div>
-                        <div className="timeline-arrow">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+                      <div className="timeline-icon-circle">
+                        {mod.icon}
+                      </div>
+                      <div className="timeline-content">
+                        <h4 className="timeline-title">{mod.title}</h4>
+                        <div
+                          className="timeline-subtitle-wrap"
+                          style={{
+                            maxHeight: activeModule === idx ? '250px' : '0px',
+                            opacity: activeModule === idx ? 1 : 0,
+                            marginTop: activeModule === idx ? '12px' : '0'
+                          }}
+                        >
+                          <p className="timeline-subtitle">{mod.subtitle}</p>
                         </div>
                       </div>
-                    </div>
+                      <div className="timeline-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </div>
+
+                    </button>
                   ))}
                 </div>
               </div>
@@ -3381,9 +3393,13 @@ function ConversationalAI() {
       {/* Brochure Modal */}
       {showBrochureModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, backdropFilter: 'blur(4px)' }}>
-          <div style={{ background: '#fff', borderRadius: '8px', padding: '40px', width: '100%', maxWidth: '600px', margin: '20px', boxShadow: '0 25px 50px rgba(0,0,0,0.15)', position: 'relative', animation: 'modalFadeIn 0.3s ease-out forwards' }}>
+          <div role="dialog"
+            aria-modal="true"
+            aria-labelledby="brochure-modal-title"
+            style={{ background: '#fff', borderRadius: '8px', padding: '40px', width: '100%', maxWidth: '600px', margin: '20px', boxShadow: '0 25px 50px rgba(0,0,0,0.15)', position: 'relative', animation: 'modalFadeIn 0.3s ease-out forwards' }}>
 
             <button
+              aria-label="Close brochure request"
               onClick={() => setShowBrochureModal(false)}
               style={{ position: 'absolute', top: '15px', right: '15px', background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer', color: '#888' }}
             >
@@ -3393,10 +3409,34 @@ function ConversationalAI() {
             <form onSubmit={(e) => { e.preventDefault(); setShowBrochureModal(false); alert('Brochure download started!'); }}>
               <div className="row g-3">
                 <div className="col-md-6">
-                  <input type="text" placeholder="Full name*" required style={{ width: '100%', padding: '12px 15px', border: '1px solid #e0e0e0', borderRadius: '4px', outline: 'none', color: '#333' }} />
+                  <label htmlFor="brochure-name" className="visually-hidden">
+                    Full name
+                  </label>
+                  <input
+                    id="brochure-name"
+                    name="name"
+                    type="text"
+                    placeholder="Full name*"
+                    autoComplete="name"
+                    aria-required="true"
+                    required
+                    style={{ width: '100%', padding: '12px 15px', border: '1px solid #e0e0e0', borderRadius: '4px', outline: 'none', color: '#333' }}
+                  />
                 </div>
                 <div className="col-md-6">
-                  <input type="email" placeholder="Email*" required style={{ width: '100%', padding: '12px 15px', border: '1px solid #e0e0e0', borderRadius: '4px', outline: 'none', color: '#333' }} />
+                  <label htmlFor="brochure-email" className="visually-hidden">
+                    Email
+                  </label>
+                  <input
+                    id="brochure-email"
+                    name="email"
+                    type="email"
+                    placeholder="Email*"
+                    autoComplete="email"
+                    aria-required="true"
+                    required
+                    style={{ width: '100%', padding: '12px 15px', border: '1px solid #e0e0e0', borderRadius: '4px', outline: 'none', color: '#333' }}
+                  />
                 </div>
                 <div className="col-md-6">
                   <div style={{ display: 'flex', border: '1px solid #e0e0e0', borderRadius: '4px', overflow: 'hidden' }}>
@@ -3404,20 +3444,49 @@ function ConversationalAI() {
                       <span role="img" aria-label="India flag">🇮🇳</span>
                       <span style={{ fontSize: '0.6rem', color: '#888' }}>▼</span>
                     </div>
-                    <input type="tel" placeholder="Phone number*" required style={{ width: '100%', padding: '12px 15px', border: 'none', outline: 'none', color: '#333' }} />
+                    <label htmlFor="brochure-phone" className="visually-hidden">
+                      Phone number
+                    </label>
+                    <input
+                      id="brochure-phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="Phone number*"
+                      autoComplete="tel"
+                      aria-required="true"
+                      required
+                      style={{ width: '100%', padding: '12px 15px', border: 'none', outline: 'none', color: '#333' }}
+                    />
                   </div>
                 </div>
                 <div className="col-md-6">
-                  <input type="text" placeholder="City" style={{ width: '100%', padding: '12px 15px', border: '1px solid #e0e0e0', borderRadius: '4px', outline: 'none', color: '#333' }} />
+                  <label htmlFor="brochure-city" className="visually-hidden">
+                    City
+                  </label>
+                  <input
+                    id="brochure-city"
+                    name="city"
+                    type="text"
+                    placeholder="City"
+                    autoComplete="address-level2"
+                    style={{ width: '100%', padding: '12px 15px', border: '1px solid #e0e0e0', borderRadius: '4px', outline: 'none', color: '#333' }}
+                  />
                 </div>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '15px', marginTop: '30px' }}>
-                <button type="button" onClick={() => setShowBrochureModal(false)} style={{ padding: '10px 24px', background: '#fff', border: '1px solid #e0e0e0', borderRadius: '4px', color: '#555', fontWeight: '500', cursor: 'pointer', transition: 'background 0.2s' }} onMouseOver={e => e.currentTarget.style.background = '#f0f0f0'} onMouseOut={e => e.currentTarget.style.background = '#fff'}>Cancel</button>
+                <button
+                  aria-label="Close brochure request"
+                  type="button"
+                  onClick={() => setShowBrochureModal(false)}
+                  style={{ padding: '10px 24px', background: '#fff', border: '1px solid #e0e0e0', borderRadius: '4px', color: '#555', fontWeight: '500', cursor: 'pointer', transition: 'background 0.2s' }} onMouseOver={e => e.currentTarget.style.background = '#f0f0f0'} onMouseOut={e => e.currentTarget.style.background = '#fff'}>Cancel</button>
+
                 <button type="submit" style={{ padding: '10px 24px', background: '#8a8d91', border: 'none', borderRadius: '4px', color: '#fff', fontWeight: '500', cursor: 'pointer', transition: 'background 0.2s' }} onMouseOver={e => e.currentTarget.style.background = '#6c757d'} onMouseOut={e => e.currentTarget.style.background = '#8a8d91'}>Submit</button>
               </div>
             </form>
-
+            <h2 id="brochure-modal-title" className="visually-hidden">
+              Request a Brochure
+            </h2>
           </div>
         </div>
       )}

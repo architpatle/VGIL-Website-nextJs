@@ -88,10 +88,6 @@
 
 /*------------ Core CSS ---------------- */
 /* ---------------------------------------------------------
-    * Name: Aigocy - AI Agency
-    * Version: 1.0.0
-    * Author: WPRiver
-    * Author URI: http://wpriverthemes.com 
 
 	* Abstracts variable
 
@@ -367,7 +363,7 @@ a {
 
 a:focus,
 a:hover {
-  outline: 0;
+  /* outline: 0; */
 }
 
 p {
@@ -3256,10 +3252,6 @@ header.header-sticky {
 }
 
 /* ---------------------------------------------------------
-    * Name: Aigocy - AI Agency
-    * Version: 1.0.0
-    * Author: WPRiver
-    * Author URI: http://wpriverthemes.com 
 
 	* Abstracts variable
 
@@ -4467,7 +4459,7 @@ form input[type=url],
 form input[type=search],
 form input[type=tel],
 form input[type=color] {
-  outline: 0;
+  /* outline: 0; */
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
   box-shadow: none;
@@ -4529,7 +4521,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 select {
-  outline: 0;
+  /* outline: 0; */
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
   box-shadow: none;
@@ -4571,7 +4563,7 @@ select option {
   position: relative;
   background: transparent;
   cursor: pointer;
-  outline: 0;
+  /* outline: 0; */
   -webkit-appearance: none;
   width: 24px;
   height: 24px;
@@ -10501,7 +10493,7 @@ button.animate-btn::after,
   font-size: 16px;
   font-weight: 400;
   /* text-transform: capitalize; */
-  outline: none;
+  /* outline: none; */
   position: relative;
   transition: all linear 0.2s;
   user-select: none;
@@ -11502,4 +11494,9 @@ footer .footer-bottom::before {
   .container {
     max-width: 100% !important;
   }
+}
+
+:focus-visible {
+  outline: 2px solid #c81e1e;
+  outline-offset: 2px;
 }
