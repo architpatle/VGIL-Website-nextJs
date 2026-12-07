@@ -49,7 +49,7 @@ const AnalystMeetContent = () => {
         {
           title: 'Audio Recording - Investor Earning Conference Call Dated Nov 16, 2026',
           type: 'AUDIO',
-          url: '/assets/recording/nov-26/Audio Recording - Investor Earning Conference Call Dated June 03, 2026.mp3',
+          url: '/assets/recording/nov-26/Audio Recording - Investor Earning Conference Call Dated Nov 16, 2026.mp3',
           iconType: 'audio'
         },
         {
