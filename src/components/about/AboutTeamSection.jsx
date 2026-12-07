@@ -56,7 +56,7 @@ function AboutTeamSection() {
   const boardMembers = [
     {
       name: "Mr. Avinash Shende",
-      role: "Promoter & Managing Director",
+      role: "Chief Financial Officer & Executive Director",
       desc: "Promoting strategic banking innovation and leading executive operations with focus on growth.",
       img: team1Image.src,
       fit: "contain",
@@ -65,7 +65,7 @@ function AboutTeamSection() {
     },
     {
       name: "Mr. Sachin Pande",
-      role: "Promoter & Executive Director",
+      role: "Chief Technology Officer & Managing Director",
       desc: "Overseeing technology engineering, core systems architecture, and IT operations.",
       img: team2Image.src,
       fit: "contain",
@@ -74,7 +74,7 @@ function AboutTeamSection() {
     },
     {
       name: "Mr. Asit Oberoi",
-      role: "Chairman & Independent Director",
+      role: "Professional Non-Executive Director",
       desc: "Visionary banking leader with decades of experience driving compliance, advisory, and corporate excellence.",
       img: "/assets/images/about/founders/asit-oberoi.jpg",
       fit: "cover",
@@ -82,8 +82,8 @@ function AboutTeamSection() {
       linkedin: "https://www.linkedin.com/in/asit-oberoi-88910120/"
     },
     {
-      name: "Ms. Bhanupriya Sharma",
-      role: "Non-Executive Director & CS",
+      name: "Mrs. Bhanupriya Sharma",
+      role: "Non-Executive Independent Director",
       desc: "Governing corporate finance, legal compliance, and regulatory governance standards.",
       img: "/assets/images/about/founders/bhanupriya-clear-bg.png",
       fit: "contain",
@@ -92,7 +92,7 @@ function AboutTeamSection() {
     },
     {
       name: "Mr. Jaideep Pawar",
-      role: "Non-Executive Director",
+      role: "Non-Executive Independent Director",
       desc: "Shaping business expansion routes, strategic partnerships, and alliance frameworks.",
       img: "/assets/images/about/founders/jaideep-pawar.jpg",
       fit: "cover",
@@ -101,7 +101,7 @@ function AboutTeamSection() {
     },
     {
       name: "Mr. Ayush Sharma",
-      role: "Executive Director",
+      role: "Non-Executive Independent Director",
       desc: "Directing operational delivery, banking software systems implementation, and project management.",
       img: "/assets/images/about/founders/ayush-sharma-clear-bg.png",
       fit: "contain",

@@ -1533,9 +1533,9 @@ background:
   color: #ff5a1f !important;
   line-height: 1.45 !important;
   margin-bottom: 16px !important;
-  min-height: 40px !important;
+  /* min-height: 40px !important; */
   display: flex;
-  justify-content: center;
+  /* justify-content: center; */
   align-items: center;
   /* border: 2px solid black; */
   /* Keep aligned layout heights */

@@ -30,33 +30,33 @@ function TeamSection() {
 
   //   return () => observer.disconnect();
   // }, []);
-useEffect(() => {
-  const section = document.querySelector('#leadership');
+  useEffect(() => {
+    const section = document.querySelector('#leadership');
 
-  if (!section) return;
+    if (!section) return;
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        section
-          .querySelectorAll('.founder-card')
-          .forEach((card) => {
-            card.classList.add('animate');
-          });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section
+            .querySelectorAll('.founder-card')
+            .forEach((card) => {
+              card.classList.add('animate');
+            });
 
-        observer.unobserve(section);
+          observer.unobserve(section);
+        }
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '-100px 0px -100px 0px',
       }
-    },
-    {
-      threshold: 0.1,
-      rootMargin: '-100px 0px -100px 0px',
-    }
-  );
+    );
 
-  observer.observe(section);
+    observer.observe(section);
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="section-team-premium section-spacing-lg" id="leadership">
@@ -88,7 +88,7 @@ useEffect(() => {
             <div className="leader-info-wrap">
               <h3 className="leader-name">Mr. Avinash Shende</h3>
               {/* <img src={avinashSignature} alt="Mr. Avinash Shende Signature" className="leader-signature" /> */}
-              <div className="leader-position">Promoter, Chairman, Executive Director & Chief Financial Officer</div>
+              <div className="leader-position">Chief Financial Officer & Executive Director</div>
               {/* <div className="leader-divider"></div> */}
               <p className="leader-desc">
                 Avinash oversees operations and finances at Virtual Galaxy Infotech, balancing market needs with cost efficiency. He’s also a gardening enthusiast with a love for all things green.
@@ -119,7 +119,7 @@ useEffect(() => {
             <div className="leader-info-wrap">
               <h3 className="leader-name">Mr. Sachin Pande</h3>
               {/* <img src={sachinSignature} alt="Mr. Sachin Pande Signature" className="leader-signature" /> */}
-              <div className="leader-position">Promoter, Managing Director & Chief Technology Officer</div>
+              <div className="leader-position">Chief Technology Officer & Managing Director</div>
               {/* <div className="leader-divider"></div> */}
               <p className="leader-desc">
                 Sachin drives technology and business development at Virtual Galaxy Infotech, leveraging the latest advancements. Off duty, he enjoys music with a cup of tea in hand.

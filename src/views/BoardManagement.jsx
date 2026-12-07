@@ -39,15 +39,15 @@ import './BoardManagement.css';
 const BOARD_DIRECTORS_COMPOSITION = [
   {
     name: 'Mr. Avinash Narayanrao Shende',
-    designation: 'Chairman, Executive Director & Chief Financial Officer',
+    designation: 'Chief Financial Officer & Executive Director',
   },
   {
     name: 'Mr. Sachin Purushottam Pande',
-    designation: 'Managing Director & Chief Technology Officer',
+    designation: 'Chief Technology Officer & Managing Director',
   },
   {
     name: 'Mrs. Bhanupriya Nikhil Thakur',
-    designation: 'Non-Executive, Independent Woman Director',
+    designation: 'Non-Executive Independent Director',
   },
   {
     name: 'Mr. Ayush Munnalal Sharma',
@@ -55,7 +55,7 @@ const BOARD_DIRECTORS_COMPOSITION = [
   },
   {
     name: 'Mr. Asit Oberoi',
-    designation: 'Professional, Non-Executive Director',
+    designation: 'Professional Non-Executive Director',
   },
   {
     name: 'Mr. Jaideep Narayan Pawar',
@@ -70,17 +70,17 @@ const BOARD_COMMITTEES_COMPOSITION = [
     rows: [
       {
         name: 'Mrs. Bhanupriya Nikhil Thakur',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Chairperson',
       },
       {
         name: 'Mr. Ayush Munnalal Sharma',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Member',
       },
       {
         name: 'Mr. Jaideep Narayan Pawar',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Member',
       },
     ],
@@ -91,17 +91,17 @@ const BOARD_COMMITTEES_COMPOSITION = [
     rows: [
       {
         name: 'Mr. Ayush Munnalal Sharma',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Chairperson',
       },
       {
         name: 'Mrs. Bhanupriya Nikhil Thakur',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Member',
       },
       {
         name: 'Mr. Asit Oberoi',
-        designation: 'Non-Executive Director',
+        designation: 'Professional Non-Executive Director',
         position: 'Member',
       },
     ],
@@ -116,17 +116,17 @@ const BOARD_COMMITTEES_COMPOSITION = [
     rows: [
       {
         name: 'Mr. Jaideep Narayan Pawar',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Chairperson',
       },
       {
         name: 'Mr. Avinash Narayanrao Shende',
-        designation: 'Executive Director',
+        designation: 'Chief Financial Officer & Executive Director',
         position: 'Member',
       },
       {
         name: 'Mr. Sachin Purushottam Pande',
-        designation: 'Executive Director',
+        designation: 'Chief Technology Officer & Managing Director',
         position: 'Member',
       },
     ],
@@ -141,17 +141,17 @@ const BOARD_COMMITTEES_COMPOSITION = [
     rows: [
       {
         name: 'Mr. Avinash Narayanrao Shende',
-        designation: 'Executive Director',
+        designation: 'Chief Financial Officer & Executive Director',
         position: 'Chairman',
       },
       {
         name: 'Mr. Sachin Purushottam Pande',
-        designation: 'Executive Director',
+        designation: 'Chief Technology Officer & Managing Director',
         position: 'Member',
       },
       {
         name: 'Mr. Jaideep Narayan Pawar',
-        designation: 'Independent Director',
+        designation: 'Non-Executive Independent Director',
         position: 'Member',
       },
     ],
@@ -166,19 +166,19 @@ const SUBPAGES_DATA = {
     items: [
       {
         name: "Mr. Avinash Narayanrao Shende",
-        role: "Chairman, Executive Director & Chief Financial Officer",
+        role: "Chief Financial Officer & Executive Director",
         img: avinashShendeImg,
         linkedin: "https://www.linkedin.com/in/avinash-shende-a09b863/"
       },
       {
         name: "Mr. Sachin Purushottam Pande",
-        role: "Managing Director & Chief Technology Officer",
+        role: "Chief Technology Officer & Managing Director",
         img: sachinPandeImg,
         linkedin: "https://www.linkedin.com/in/sachin-pande-317620157/"
       },
       {
         name: "Mrs. Bhanupriya Nikhil Thakur",
-        role: "Non-Executive, Independent Woman Director",
+        role: "Non-Executive Independent Director",
         img: "/assets/images/about/founders/bhanupriya-clear-bg.png",
         linkedin: "https://www.linkedin.com/in/fcs-bhanupriya-sharma-thakur/"
       },
@@ -190,7 +190,7 @@ const SUBPAGES_DATA = {
       },
       {
         name: "Mr. Asit Oberoi",
-        role: "Professional, Non-Executive Director",
+        role: "Professional Non-Executive Director",
         img: "/assets/images/about/founders/asit-oberoi.jpg",
         linkedin: "https://www.linkedin.com/in/asit-oberoi-88910120/"
       },
@@ -247,14 +247,14 @@ const SUBPAGES_DATA = {
     items: [
       {
         name: "Mr. Avinash Narayanrao Shende",
-        role: "Chairman, Executive Director & Chief Financial Officer",
+        role: "Chief Financial Officer & Executive Director",
         bio: "Directs overall corporate operations, budget allocation, and investor affairs with a focus on growth and strategic banking innovation.",
         img: avinashShendeImg,
         linkedin: "https://www.linkedin.com/in/avinash-shende-a09b863/"
       },
       {
         name: "Mr. Sachin Purushottam Pande",
-        role: "Managing Director & Chief Technology Officer",
+        role: "Chief Technology Officer & Managing Director",
         bio: "Oversees technology engineering, core systems architecture, and IT operations, driving digital banking suites and technological advancements.",
         img: sachinPandeImg,
         linkedin: "https://www.linkedin.com/in/sachin-pande-317620157/"
