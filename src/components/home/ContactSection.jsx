@@ -11,6 +11,8 @@ import flags from 'react-phone-number-input/flags';
 import contactBg from '../../assets/Contact-img/Contact@2x.png';
 import './ContactSection.css';
 
+import { PRODUCTS_DATA } from '../../data/productsData';
+
 function CountryDropdown({
   value,
   onChange,
@@ -124,7 +126,7 @@ function CountryDropdown({
   );
 }
 
-function ContactSection() {
+function ContactSection({ productInterest = '' }) {
   const fileInputRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState(null);
 
@@ -189,6 +191,10 @@ function ContactSection() {
 
       formData.append('message', message);
 
+      if (productInterest) {
+        formData.append('productSlug', productInterest);
+      }
+
       if (selectedFile) {
         formData.append('file', selectedFile);
       }
@@ -202,6 +208,21 @@ function ContactSection() {
 
       if (!response.ok || !data.success) {
         throw new Error(data.message || 'Failed to submit the form.');
+      }
+
+      // Analytics: Track successful lead submission
+      try {
+        const savedConsent = localStorage.getItem("vgil-cookie-consent");
+        const consent = savedConsent ? JSON.parse(savedConsent) : {};
+
+        if (consent.analytics) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "generate_lead",
+          });
+        }
+      } catch (error) {
+        console.error("Analytics tracking error:", error);
       }
 
       setSubmitStatus({
@@ -294,7 +315,9 @@ function ContactSection() {
             {/* ---- RIGHT: Form ---- */}
             <div className="col-lg-6">
               <form className="form-contact effectFade fadeUp" onSubmit={handleSubmit}>
-                <h3 className="heading fw-semibold">Fill this form below</h3>
+                <h3 className="heading fw-semibold">
+                  {productInterest ? 'Request a Demo' : 'Fill this form below'}
+                </h3>
 
                 <div className="mb-21">
                   <label htmlFor="contact-name" className="fw-semibold text-body-3">
@@ -377,16 +400,28 @@ function ContactSection() {
 
                 <div className="mb-18">
                   <label htmlFor="contact-message" className="fw-semibold text-body-3">
-                    More About The Project
+                    {productInterest ? 'Interested Product' : 'More About The Project'}
                   </label>
-                  <textarea
-                    id="contact-message"
-                    name="text"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    aria-required="true"
-                    required
-                  />
+
+                  {productInterest ? (
+                    <input
+                      id="contact-message"
+                      type="text"
+                      value={
+                        PRODUCTS_DATA.find((product) => product.slug === productInterest)?.title || ''
+                      }
+                      readOnly
+                    />
+                  ) : (
+                    <textarea
+                      id="contact-message"
+                      name="text"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      aria-required="true"
+                      required
+                    />
+                  )}
                 </div>
 
                 <div
@@ -431,6 +466,30 @@ function ContactSection() {
                   onChange={handleFileChange}
                   style={{ display: 'none' }}
                 />
+
+                <div className="mb-21 privacy-consent">
+                  <label
+                    htmlFor="privacy-consent"
+                    className="privacy-consent-label"
+                  >
+                    <input
+                      id="privacy-consent"
+                      type="checkbox"
+                      name="privacyConsent"
+                      required
+                      style={{ marginTop: '5px', flexShrink: 0 }}
+                    />
+
+                    <span>
+                      I consent to VGIL collecting and processing the personal
+                      information I have provided for the purpose of responding
+                      to my enquiry, in accordance with its{' '}
+                      <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                        Privacy Policy
+                      </a>.
+                    </span>
+                  </label>
+                </div>
 
                 <div className=" d-flex justify-center">
                   <button

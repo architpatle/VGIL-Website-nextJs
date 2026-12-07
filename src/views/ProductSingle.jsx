@@ -1024,6 +1024,13 @@ function ProductSingle({ slug }) {
               <Link href="/contact" className="tf-btn">
                 Let's Connect
               </Link>
+
+              <Link
+                href={`/contact?interest=${slug}`}
+                className="tf-btn-2"
+              >
+                Request a Demo
+              </Link>
             </div>
           </div>
         </div>

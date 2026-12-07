@@ -81,6 +81,13 @@ function ELOS() {
                             <Link href="/contact" className="tf-btn">
                                 Let's Connect
                             </Link>
+
+                            <Link
+                                href="/contact?interest=e-loss"
+                                className="tf-btn-2"
+                            >
+                                Request a Demo
+                            </Link>
                         </div>
                     </div>
                 </div>

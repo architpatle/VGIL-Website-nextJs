@@ -100,7 +100,7 @@ function HeroGradient() {
             <Link href="/services" className="tf-btn">
               Explore Services
             </Link>
-            <a href="#pricing" className="tf-btn-2">
+            <a href="/contact" className="tf-btn-2">
               Start Your Journey
             </a>
           </div>

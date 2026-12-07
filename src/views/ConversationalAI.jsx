@@ -389,6 +389,13 @@ function ConversationalAI() {
               <Link href="/contact" className="tf-btn">
                 Let's Connect
               </Link>
+
+              <Link
+                href="/contact?interest=conversational-ai-companion"
+                className="tf-btn-2"
+              >
+                Request a Demo
+              </Link>
             </div>
           </div>
         </div>

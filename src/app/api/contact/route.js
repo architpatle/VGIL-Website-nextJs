@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import transporter from "@/lib/mailer";
+import { PRODUCTS_DATA } from "@/data/productsData";
 
 export const runtime = "nodejs";
 
@@ -23,6 +24,14 @@ export async function POST(request) {
         const country = formData.get("country");
         const message = formData.get("message");
         const file = formData.get("file");
+
+        const productSlug = formData.get("productSlug");
+
+        const selectedProduct = productSlug
+            ? PRODUCTS_DATA.find((product) => product.slug === productSlug)
+            : null;
+
+        const productInterest = selectedProduct?.title || "";
 
         if (!name || !email || !message) {
             return NextResponse.json(
@@ -83,6 +92,11 @@ export async function POST(request) {
                         <p><strong>Email</strong><br>${email}</p>
                         <p><strong>Phone</strong><br>${phone || "Not provided"}</p>
                         <p><strong>Country</strong><br>${country || "Not provided"}</p>
+
+                        ${productInterest ? `
+                        <p><strong>Product Interest</strong><br>${productInterest}</p>
+                        ` : ""}
+                        
                         <p><strong>Message</strong><br>${message}</p>
                     </div>
 

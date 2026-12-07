@@ -64,7 +64,7 @@ function DigitalIdentityVerificationPlatform() {
                             <img
                                 src={digitalIdentityVerificationPlatformImg.src}
                                 alt={`${product.title} Logo`}
-                                style={{ maxWidth: 'auto', maxHeight: '80px', objectFit: 'contain', marginBottom: '8px' }}e
+                                style={{ maxWidth: 'auto', maxHeight: '80px', objectFit: 'contain', marginBottom: '8px' }} e
                             />
                         </div>
                         <div className="title text-display-2 effectFade fadeRotateX prod-hero-title">
@@ -80,6 +80,13 @@ function DigitalIdentityVerificationPlatform() {
                         <div className="bot-btns effectFade fadeRotateX">
                             <Link href="/contact" className="tf-btn">
                                 Let's Connect
+                            </Link>
+
+                            <Link
+                                href="/contact?interest=digital-identity-verification-platform"
+                                className="tf-btn-2"
+                            >
+                                Request a Demo
                             </Link>
                         </div>
                     </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import React from 'react';
+import { useSearchParams } from 'next/navigation';
+
 import Link from "next/link";
 import contactBg from '../assets/Contact-img/Contact@2x.png';
 import maharashtraLogo from '../assets/Contact-img/maharashtra.png';
@@ -9,24 +11,20 @@ import contactHeroBg from '../assets/home/hero-bg-img.jpg';
 import './Contact.css'
 import ContactSection from '../components/home/ContactSection';
 import FaqsSection from '../components/home/FaqsSection';
+import { PRODUCTS_DATA } from '../data/productsData';
 
 
 function Contact() {
+  const searchParams = useSearchParams();
+  const productSlug = searchParams.get('interest');
+  const selectedProduct = PRODUCTS_DATA.find(
+    (product) => product.slug === productSlug
+  );
+
   return (
     <>
       {/* Hero Section */}
-      <section className="section-hero mb-10 "
-      // style={{ 
-      //   paddingTop: '160px', 
-      //   paddingBottom: '100px', 
-      //   backgroundImage: `url(${contactHeroBg.src})`,
-      //   backgroundSize: 'cover',  
-      //   backgroundPosition: 'center',
-      //   backgroundRepeat: 'no-repeat',
-      //   color: '#ffffff', 
-      //   textAlign: 'center' 
-      // }} 
-      >
+      <section className="section-hero mb-10 ">
         <div className="hero-image" style={{ backgroundImage: `url("${contactHeroBg.src}")` }}>
         </div>
         <div className="container">
@@ -96,7 +94,7 @@ function Contact() {
                   src="https://maps.google.com/maps?q=GT%20Arcade,%20B%20T%20Kawade%20Road,%20Pune&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%" height="100%" style={{ border: 0 }} allowFullScreen="" loading="lazy"></iframe>
 
-                  
+
               </div>
             </div>
             <div className="col-lg-5 order-lg-2 order-1 lg-mb-24">
@@ -148,7 +146,7 @@ function Contact() {
                 <img src={maharashtraLogo.src} alt="Maharashtra" style={{ width: '70px', marginBottom: '30px' }} />
                 <h3 className="fw-bold mb-16" style={{ fontSize: '32px' }}>Mumbai</h3>
                 <p className="text-body-1 mb-24" style={{ lineHeight: '1.7', color: '#4b5563', fontSize: '16px' }}>
-                  Unit No. 301, 3rd floor, Wing-A, Inspire BKC Rd, G Block BKC, Patthar Nagar, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra 400051  
+                  Unit No. 301, 3rd floor, Wing-A, Inspire BKC Rd, G Block BKC, Patthar Nagar, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra 400051
                 </p>
                 <a href="https://maps.app.goo.gl/1Da42v1fQhwtav2s6" target="_blank" rel="noreferrer" className="tf-link-icon fw-semibold" style={{ fontSize: '18px', color: '#ff0000', textDecoration: 'underline' }}>
                   Get directions
@@ -167,44 +165,8 @@ function Contact() {
         </div>
       </div>
 
-      <ContactSection />
+      <ContactSection productInterest={selectedProduct?.slug || ''} />
 
-      {/* <div className="section-faqs flat-spacing">
-        <div className="container">
-          <div className="heading-section center ">
-            <div className="heading-sub fw-semibold effectFade fadeUp">FAQs</div>
-            <div className="heading-title text-gradient-3 effectFade fadeRotateX">
-              Frequently Asked <br />Questions
-            </div>
-          </div>
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <div className="accordion-asked" id="accordion-asked">
-                {[
-                  { id: 1, title: 'What’s the typical timeline from idea to v1?' },
-                  { id: 2, title: 'What do we need to start?' },
-                  { id: 3, title: 'Which models/stack do you use?' },
-                  { id: 4, title: 'Are model/API costs included in pricing?' },
-                ].map((faq, index) => (
-                  <div className="accordion-asked-item effectFade fadeRotateX" data-delay={`0.${index}`} key={faq.id}>
-                    <div className="accordion-asked-title" id={`asked${faq.id}`}>
-                      <button className={`accordion-button text-body-1 fw-semibold ${index !== 0 ? 'collapsed' : ''}`} type="button" data-bs-toggle="collapse" data-bs-target={`#collapse${faq.id}`} aria-expanded={index === 0 ? "true" : "false"} aria-controls={`collapse${faq.id}`}>
-                        {faq.title}
-                        <span className="right-icon"></span>
-                      </button>
-                    </div>
-                    <div id={`collapse${faq.id}`} role="region" className={`accordion-collapse collapse ${index === 0 ? 'show' : ''}`} aria-labelledby={`asked${faq.id}`} data-bs-parent="#accordion-asked">
-                      <div className="accordion-body">
-                        A clear problem statement, success metrics, access to sample data, and a stakeholder who can make decisions. We’ll run a kickoff workshop to align scope.
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> */}
       <div className="section-faqs flat-spacing">
         <FaqsSection />
       </div>

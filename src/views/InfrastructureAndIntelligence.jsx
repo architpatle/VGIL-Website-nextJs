@@ -81,6 +81,13 @@ function InfrastructureAndIntelligence() {
                             <Link href="/contact" className="tf-btn">
                                 Let's Connect
                             </Link>
+
+                            <Link
+                                href="/contact?interest=infrastructure-and-intelligence"
+                                className="tf-btn-2"
+                            >
+                                Request a Demo
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -1209,65 +1216,65 @@ function InfrastructureAndIntelligence() {
                     <div className="why-choose-grid">
                         {[
                             {
-    num: '01',
-    title: 'AI-Powered Infrastructure Monitoring',
-    desc: 'Leverage AI-driven monitoring to detect infrastructure defects, hazards, traffic issues, and road conditions in real time.',
-    icon: (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
-            <rect x="6" y="6" width="12" height="12" rx="2" />
-            <path d="M9 9h6v6H9z" />
-            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
-        </svg>
-    )
-},
-{
-    num: '02',
-    title: 'Up to 98% Defect Detection Accuracy',
-    desc: 'Automatically detect potholes, cracks, and road damage with up to 98% accuracy and severity grading.',
-    icon: (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M8 12l2.5 2.5L16 9" />
-        </svg>
-    )
-},
-{
-    num: '03',
-    title: 'Predictive Maintenance Intelligence',
-    desc: 'Use AI forecasting and digital twin simulations to proactively plan maintenance and optimize infrastructure lifecycles.',
-    icon: (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
-            <path d="M4 19V5" />
-            <path d="M4 19h16" />
-            <path d="M7 15l4-4 3 2 6-7" />
-            <path d="M16 6h4v4" />
-        </svg>
-    )
-},
-{
-    num: '04',
-    title: 'Automated Safety & Compliance',
-    desc: 'Automate safety assessments, black-spot detection, audits, and compliance reporting for smarter maintenance planning.',
-    icon: (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
-            <path d="M5 3h14v18H5z" />
-            <path d="M8 7h8M8 11h6" />
-            <path d="M8 16l2 2 5-5" />
-        </svg>
-    )
-},
-{
-    num: '05',
-    title: 'Real-Time Incident Management',
-    desc: 'Receive geo-fenced alerts for floods, debris, cracks, and road obstructions with automated escalation workflows.',
-    icon: (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
-            <path d="M12 3l9 17H3L12 3z" />
-            <path d="M12 9v5" />
-            <circle cx="12" cy="17" r=".5" />
-        </svg>
-    )
-}
+                                num: '01',
+                                title: 'AI-Powered Infrastructure Monitoring',
+                                desc: 'Leverage AI-driven monitoring to detect infrastructure defects, hazards, traffic issues, and road conditions in real time.',
+                                icon: (
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
+                                        <rect x="6" y="6" width="12" height="12" rx="2" />
+                                        <path d="M9 9h6v6H9z" />
+                                        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                                    </svg>
+                                )
+                            },
+                            {
+                                num: '02',
+                                title: 'Up to 98% Defect Detection Accuracy',
+                                desc: 'Automatically detect potholes, cracks, and road damage with up to 98% accuracy and severity grading.',
+                                icon: (
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M8 12l2.5 2.5L16 9" />
+                                    </svg>
+                                )
+                            },
+                            {
+                                num: '03',
+                                title: 'Predictive Maintenance Intelligence',
+                                desc: 'Use AI forecasting and digital twin simulations to proactively plan maintenance and optimize infrastructure lifecycles.',
+                                icon: (
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
+                                        <path d="M4 19V5" />
+                                        <path d="M4 19h16" />
+                                        <path d="M7 15l4-4 3 2 6-7" />
+                                        <path d="M16 6h4v4" />
+                                    </svg>
+                                )
+                            },
+                            {
+                                num: '04',
+                                title: 'Automated Safety & Compliance',
+                                desc: 'Automate safety assessments, black-spot detection, audits, and compliance reporting for smarter maintenance planning.',
+                                icon: (
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
+                                        <path d="M5 3h14v18H5z" />
+                                        <path d="M8 7h8M8 11h6" />
+                                        <path d="M8 16l2 2 5-5" />
+                                    </svg>
+                                )
+                            },
+                            {
+                                num: '05',
+                                title: 'Real-Time Incident Management',
+                                desc: 'Receive geo-fenced alerts for floods, debris, cracks, and road obstructions with automated escalation workflows.',
+                                icon: (
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="why-choose-icon">
+                                        <path d="M12 3l9 17H3L12 3z" />
+                                        <path d="M12 9v5" />
+                                        <circle cx="12" cy="17" r=".5" />
+                                    </svg>
+                                )
+                            }
 
                         ].map((card, idx) => (
                             <div key={idx} className="effectFade fadeUp h-100" >

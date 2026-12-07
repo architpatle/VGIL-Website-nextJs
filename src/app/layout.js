@@ -6,6 +6,9 @@ import "../services-premium.css";
 
 import GlobalLayout from "@/components/GlobalLayout";
 
+import CookieConsent from "@/components/CookieConsent";
+import AnalyticsEventTracker from "@/components/AnalyticsEventTracker";
+
 
 export const metadata = {
   metadataBase: new URL("https://www.vgipl.com"),
@@ -65,6 +68,9 @@ export default function RootLayout({ children }) {
         <GlobalLayout>
           {children}
         </GlobalLayout>
+
+        <CookieConsent />
+        <AnalyticsEventTracker />
 
         {/* jQuery */}
         <Script

@@ -10,7 +10,7 @@ const CTABannerSection = ({ title, subtitle }) => {
   return (
     <section className="cta-banner-wrapper section-spacing-lg">
       <div className="cta-banner-container">
-        <motion.div 
+        <motion.div
           className="cta-banner-card section-spacing-lg"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,8 +27,8 @@ const CTABannerSection = ({ title, subtitle }) => {
           {/* Particles */}
           <div className="cta-particles">
             {[...Array(12)].map((_, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className="cta-particle"
                 style={{
                   left: `${Math.random() * 100}%`,
@@ -57,7 +57,7 @@ const CTABannerSection = ({ title, subtitle }) => {
 
           {/* Main Content */}
           <div className="cta-content">
-            <motion.h2 
+            <motion.h2
               className="cta-headline"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -66,8 +66,8 @@ const CTABannerSection = ({ title, subtitle }) => {
             >
               {displayTitle}
             </motion.h2>
-            
-            <motion.p 
+
+            <motion.p
               className="cta-subheadline"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -78,11 +78,10 @@ const CTABannerSection = ({ title, subtitle }) => {
             </motion.p>
 
             <div className="cta-buttons-wrapper">
-              <motion.a 
-                href="tel:+916262686865" 
+              <motion.a
+                href="tel:+916262686865"
                 className="cta-btn cta-btn-left"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={false}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, duration: 0.6 }}
               >
@@ -92,11 +91,10 @@ const CTABannerSection = ({ title, subtitle }) => {
                 Call Now: +91 6262686865
               </motion.a>
 
-              <motion.a 
-                href="mailto:presales@vginfotech.ai" 
+              <motion.a
+                href="mailto:presales@vginfotech.ai"
                 className="cta-btn cta-btn-right"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={false}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5, duration: 0.6 }}
               >
