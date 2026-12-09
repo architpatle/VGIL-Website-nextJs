@@ -1010,13 +1010,13 @@ function ProductSingle({ slug }) {
                 />
               </div>
             )}
-            <div className="title text-display-2 effectFade fadeRotateX prod-hero-title">
+            <h1 className="title text-display-2 effectFade fadeRotateX prod-hero-title">
               <span className="title1 fw-semibold text-gradient-1">{product.title}</span>
               <br />
-              <div className="title2 d-flex justify-content-center flex-wrap mt-2">
+              <span className="title2 d-flex justify-content-center flex-wrap mt-2">
                 <span className="fw-semibold text-gradient-1" style={{ fontSize: '0.6em', opacity: 0.85 }}>{product.subtitle}</span>
-              </div>
-            </div>
+              </span>
+            </h1>
             <p className="text effectFade fadeUp prod-hero-text">
               {product.shortDescription}
             </p>
@@ -1211,7 +1211,7 @@ function ProductSingle({ slug }) {
                           <div className="fintech-icon-wrap">
                             {icons[index % 6]}
                           </div>
-                          <h2 className="fintech-stat-value">{metric.value}</h2>
+                          <p className="fintech-stat-value">{metric.value}</p>
                         </div>
                         <p className="fintech-stat-label">{metric.label}</p>
                       </div>

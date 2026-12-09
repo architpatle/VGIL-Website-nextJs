@@ -12,9 +12,9 @@ function AboutHero() {
       </div>
       <div className="container">
         <div className="content-wrap text-center">
-          <div className="title text-display-2 effectFade fadeRotateX">
+          <h1 className="title text-display-2 effectFade fadeRotateX">
             <span className="title1 fw-semibold text-gradient-1">Virtual Galaxy Empowering Industries</span>
-          </div>
+          </h1>
           <p className="text effectFade fadeUp">
             We build human-centered AI solutions that transform workflows, enhance decision-making, <br /> and accelerate innovation across diverse global industries.
           </p>

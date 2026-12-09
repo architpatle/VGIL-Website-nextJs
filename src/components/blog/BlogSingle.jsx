@@ -29,7 +29,11 @@ function BlogSingle() {
 
   return (
     <>
-      <PageTitle title="VGIL Blog" breadcrumbs={breadcrumbs} />
+      <PageTitle
+        title="VGIL Blog"
+        breadcrumbs={breadcrumbs}
+        headingLevel={0}
+      />
 
       <section className="section-blog flat-spacing">
         <div className="container">
@@ -63,7 +67,7 @@ function BlogSingle() {
 
                 {/* Blog Content */}
                 <div className="blog-content-text">
-                  <h2 className="fw-bold mb-30" style={{ color: '#ff4d00' }}>{blogItem.title}</h2>
+                  <h1 className="fw-bold mb-30" style={{ color: '#ff4d00' }}>{blogItem.title}</h1>
                   <p className="text-body-1 fw-semibold mb-30" style={{ color: '#333', lineHeight: '1.6' }}>
                     {blogItem.desc}
                   </p>
@@ -74,7 +78,7 @@ function BlogSingle() {
 
                 <div className="entry-footer mt-60 pt-40" style={{ borderTop: '1px solid #eee' }}>
                   <div className="tags-links">
-                    <h6 className="text-body-1">Tags:</h6>
+                    <p className="text-body-1">Tags:</p>
                     <div className="list-tags">
                       <Link href="#" className="tags-item fw-semibold">Technology</Link>
                       <Link href="#" className="tags-item fw-semibold">Banking</Link>

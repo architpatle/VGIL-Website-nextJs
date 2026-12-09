@@ -30,9 +30,9 @@ function Footer() {
         {/* ---- Center Content ---- */}
         <div className="vg-footer-content">
 
-          <h6 className="vg-footer-tagline">
+          <p className="vg-footer-tagline">
             Get Connected <br /> with <span style={{ color: "var(--brand)" }}>Virtual Galaxy</span> on social
-          </h6>
+          </p>
 
           <p className="vg-footer-sub">Don't miss our new updates!</p>
 

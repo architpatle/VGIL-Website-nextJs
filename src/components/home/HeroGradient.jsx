@@ -54,13 +54,13 @@ function HeroGradient() {
             </svg>
             AI-Powered Solutions
           </div>
-          <div className="title text-display-2 effectFade fadeRotateX">
+          <h1 className="title text-display-2 effectFade fadeRotateX">
             <span className="title1 fw-semibold text-gradient-1">Your Complete </span>
             {/* <br /> */}
-            <div className="title2 d-flex gap-20 justify-content-center  align-items-start flex-wrap" >
-              <div className="hero-rotating-title inline  ">
+            <span className="title2 d-flex gap-20 justify-content-center  align-items-start flex-wrap" >
+              <span className="hero-rotating-title inline  ">
 
-                <div className="hero-rotating-title-in">
+                <span className="hero-rotating-title-in">
                   <span className="fw-semibold text-gradient-1" >AI-</span>
 
                   <span className="word-container " >
@@ -71,12 +71,12 @@ function HeroGradient() {
                       {words[currentWord]}
                     </span>
                   </span>
-                </div>
+                </span>
 
                 <span className="fw-semibold text-gradient-1">
-                  &nbsp;Partner 
+                  &nbsp;Partner
                 </span>
-              </div>
+              </span>
               {/* <div className="title-icon ">
                 <div className="box"></div>
                 <div className="title-icon-wrap">
@@ -91,8 +91,8 @@ function HeroGradient() {
                   </div>
                 </div>
               </div> */}
-            </div>
-          </div>
+            </span>
+          </h1>
           <p className="text effectFade fadeUp">
             With AI-powered execution, we transform ideas into scalable products that drive success in the Tech-world. <br />Built for performance, designed for long-term growth.
           </p>
